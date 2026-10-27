@@ -1,125 +1,128 @@
+/* Cores da identidade visual. */
 :root {
     --acai: #31005a;
-    --acai-deep: #200039;
+    --deep-acai: #200039;
     --gold: #ffd400;
 }
 
+/* Mantém dimensões previsíveis em todos os elementos. */
 * {
     box-sizing: border-box;
 }
 
+/* Canvas fixo de 1920x1080, sem rolagem externa. */
 body {
-    min-height: 100vh;
-    min-height: 100svh;
     margin: 0;
-    display: grid;
-    place-items: center;
-    padding: 14px;
-    background: radial-gradient(ellipse at 50% 45%, #f6efff 0, #e5d7f0 54%, #c4a8d7 100%);
+    overflow: hidden;
+    background: #fff;
 }
 
+/* Estrutura principal da página. */
 .landing-frame {
-    --header-height: clamp(72px, 14%, 104px);
-
     position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
-    width: min(1180px, 100%);
-    height: min(760px, max(360px, calc(100svh - 28px)));
+    width: 1920px;
+    height: 1080px;
     overflow: hidden;
-    border: 2px solid var(--gold);
-    background: var(--acai-deep);
-    box-shadow: 0 0 0 5px var(--acai), 0 18px 48px rgb(34 0 58 / 28%);
 }
 
+/* Navbar roxa com a marca centralizada e o detalhe dourado inferior. */
 .brand-bar {
     position: relative;
-    z-index: 3;
-    flex: 0 0 var(--header-height);
+    z-index: 5;
     display: flex;
+    flex: 0 0 180px;
     align-items: center;
     justify-content: center;
-    gap: clamp(8px, 1.4vw, 16px);
-    border-bottom: 5px solid var(--gold);
-    background: radial-gradient(ellipse at 50% 0, #65278c 0, #31005a 63%, #260044 100%);
+    background: radial-gradient(ellipse at 50% 0, #65278c, var(--acai) 63%, #260044);
+    box-shadow: inset 0 -12px 0 var(--gold);
+}
+
+/* Marca e nome do produto. */
+.brand-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
     color: #fff;
-    box-shadow: 0 6px 18px rgb(31 0 54 / 22%);
+    text-decoration: none;
 }
 
 .brand-name {
     margin: 0;
-    font-family: "Julius Sans One", sans-serif;
-    font-size: clamp(27px, 3.6vw, 42px);
-    font-weight: 400;
-    line-height: 1;
+    font: 400 76px/1 "Julius Sans One", sans-serif;
     text-transform: uppercase;
     text-shadow: 0 2px 12px rgb(255 255 255 / 28%);
 }
 
 .brand-flavor {
-    margin: -7px 0 0;
+    margin: -10px 0 0;
     color: var(--gold);
-    font-family: "Allura", cursive;
-    font-size: clamp(36px, 4.5vw, 52px);
-    line-height: 1;
+    font: 92px/1 "Allura", cursive;
     transform: rotate(-7deg);
     text-shadow: 0 2px 7px rgb(0 0 0 / 48%);
 }
 
-.white-stage {
-    position: absolute;
-    z-index: 0;
-    inset: var(--header-height) 0 0;
-    border-radius: 0 0 50% 50% / 0 0 9% 9%;
-    background: #fff;
-}
-
+/* Área branca que contém o conteúdo principal. */
 .hero-area {
     position: relative;
     flex: 1;
-    min-height: 0;
+    overflow: hidden;
+}
+
+/* Rampa roxa inferior, com a parte superior da elipse recortada. */
+.hero-area::after {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    height: 780px;
+    background: var(--deep-acai);
+    content: "";
+    clip-path: inset(50% 0 0);
+    -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
+    mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
+}
+
+/* Centraliza o escudo e o botão abaixo dele. */
+.hero-content {
+    position: absolute;
+    z-index: 4;
+    top: 100px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
 }
 
 .center-shield {
-    position: absolute;
-    z-index: 1;
-    top: 7%;
-    left: 50%;
-    width: clamp(120px, 20%, 250px);
-    max-height: 53%;
+    width: 300px;
+    height: 450px;
     object-fit: contain;
-    transform: translateX(-50%);
     filter: drop-shadow(0 8px 8px rgb(51 0 79 / 18%));
 }
 
+/* Espaço entre o escudo e o botão. */
 .menu-actions {
-    position: absolute;
-    z-index: 2;
-    top: 63%;
-    left: 50%;
-    width: min(320px, 38%);
-    transform: translate(-50%, -50%);
+    margin-top: 40px;
 }
 
 .menu-link {
     display: block;
-    padding: 11px 16px;
-    border: 1px solid #6c36a0;
+    min-width: 260px;
+    padding: 14px 36px;
+    border-radius: 4px;
     background: var(--acai);
     color: #fff;
-    font-size: 16px;
+    font-size: 20px;
     text-align: center;
-    text-decoration: none;
-    box-shadow: 0 3px 8px rgb(40 0 70 / 18%);
-    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 18%);
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .menu-link:hover,
 .menu-link:focus-visible {
     background: #501185;
-    color: #fff;
-    box-shadow: 0 6px 14px rgb(40 0 70 / 24%);
     transform: translateY(-2px);
 }
 
@@ -128,112 +131,72 @@ body {
     outline-offset: 3px;
 }
 
-.drink-art {
-    position: absolute;
-    z-index: 1;
-    top: 17%;
-    left: 1%;
-    width: min(31%, 330px);
-    height: 62%;
-    object-fit: contain;
-    object-position: center;
-    transform: rotate(-7deg);
-    filter: drop-shadow(0 12px 12px rgb(54 0 67 / 16%));
-}
-
-.coconut-art {
-    position: absolute;
-    z-index: 1;
-    top: 18%;
-    right: 1%;
-    width: min(13%, 145px);
-    height: 36%;
-    object-fit: contain;
-    object-position: center;
-    opacity: .58;
-}
-
+/* Posicionamento e corte comuns às imagens decorativas. */
+.drink-art,
+.bowl-art,
+.coconut-art,
 .foliage {
     position: absolute;
-    z-index: 1;
-    bottom: -3%;
-    width: 39%;
-    max-height: 34%;
     object-fit: contain;
-    object-position: bottom;
     pointer-events: none;
 }
 
+.drink-art,
+.coconut-art {
+    z-index: 2;
+}
+
+.bowl-art,
+.foliage {
+    z-index: 3;
+}
+
+.drink-art {
+    top: 20px;
+    left: 0;
+    width: 300px;
+    height: 430px;
+}
+
+/* Pote na parte inferior esquerda. */
+.bowl-art {
+    bottom: 170px;
+    left: 80px;
+    width: 330px;
+    height: 290px;
+    transform: rotate(-12deg);
+}
+
+/* Coqueiros do lado direito. */
+.coconut-art {
+    right: 0;
+    width: 300px;
+    height: 340px;
+    opacity: .48;
+}
+
+.coconut-upper {
+    top: 60px;
+}
+
+.coconut-lower {
+    top: 390px;
+    right: 35px;
+    width: 260px;
+    height: 300px;
+}
+
+/* Folhagens alinhadas à base. */
+.foliage {
+    bottom: 0;
+    width: 560px;
+    max-height: 300px;
+}
+
 .foliage-left {
-    left: -5%;
-    transform: rotate(12deg);
+    left: 0;
 }
 
 .foliage-right {
-    right: -5%;
-    transform: scaleX(-1) rotate(12deg);
-}
-
-@media (max-width: 700px) {
-    body {
-        padding: 9px;
-    }
-
-    .landing-frame {
-        --header-height: clamp(62px, 15%, 82px);
-
-        height: min(760px, max(360px, calc(100svh - 18px)));
-    }
-
-    .white-stage {
-        border-radius: 0 0 50% 50% / 0 0 5% 5%;
-    }
-
-    .center-shield {
-        top: 10%;
-        max-height: 47%;
-    }
-
-    .menu-actions {
-        top: 64%;
-        width: min(260px, 64%);
-    }
-
-    .menu-link {
-        padding: 10px 12px;
-        font-size: 15px;
-    }
-
-    .drink-art {
-        top: 21%;
-        left: -5%;
-        width: 37%;
-        height: 48%;
-        opacity: .88;
-    }
-
-    .coconut-art {
-        top: 22%;
-        right: -3%;
-        width: 17%;
-        height: 31%;
-        opacity: .48;
-    }
-
-    .foliage {
-        bottom: 0;
-        width: 50%;
-        max-height: 25%;
-    }
-}
-
-@media (max-width: 390px) {
-    .menu-actions {
-        width: 70%;
-    }
-
-    .drink-art {
-        left: -10%;
-        width: 42%;
-    }
+    right: 0;
 }
