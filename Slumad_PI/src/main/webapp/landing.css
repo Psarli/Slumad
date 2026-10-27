@@ -1,0 +1,239 @@
+:root {
+    --acai: #31005a;
+    --acai-deep: #200039;
+    --gold: #ffd400;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 14px;
+    background: radial-gradient(ellipse at 50% 45%, #f6efff 0, #e5d7f0 54%, #c4a8d7 100%);
+}
+
+.landing-frame {
+    --header-height: clamp(72px, 14%, 104px);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: min(1180px, 100%);
+    height: min(760px, max(360px, calc(100svh - 28px)));
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    background: var(--acai-deep);
+    box-shadow: 0 0 0 5px var(--acai), 0 18px 48px rgb(34 0 58 / 28%);
+}
+
+.brand-bar {
+    position: relative;
+    z-index: 3;
+    flex: 0 0 var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.4vw, 16px);
+    border-bottom: 5px solid var(--gold);
+    background: radial-gradient(ellipse at 50% 0, #65278c 0, #31005a 63%, #260044 100%);
+    color: #fff;
+    box-shadow: 0 6px 18px rgb(31 0 54 / 22%);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: "Julius Sans One", sans-serif;
+    font-size: clamp(27px, 3.6vw, 42px);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgb(255 255 255 / 28%);
+}
+
+.brand-flavor {
+    margin: -7px 0 0;
+    color: var(--gold);
+    font-family: "Allura", cursive;
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1;
+    transform: rotate(-7deg);
+    text-shadow: 0 2px 7px rgb(0 0 0 / 48%);
+}
+
+.white-stage {
+    position: absolute;
+    z-index: 0;
+    inset: var(--header-height) 0 0;
+    border-radius: 0 0 50% 50% / 0 0 9% 9%;
+    background: #fff;
+}
+
+.hero-area {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+.center-shield {
+    position: absolute;
+    z-index: 1;
+    top: 7%;
+    left: 50%;
+    width: clamp(120px, 20%, 250px);
+    max-height: 53%;
+    object-fit: contain;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 8px 8px rgb(51 0 79 / 18%));
+}
+
+.menu-actions {
+    position: absolute;
+    z-index: 2;
+    top: 63%;
+    left: 50%;
+    width: min(320px, 38%);
+    transform: translate(-50%, -50%);
+}
+
+.menu-link {
+    display: block;
+    padding: 11px 16px;
+    border: 1px solid #6c36a0;
+    background: var(--acai);
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgb(40 0 70 / 18%);
+    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.menu-link:hover,
+.menu-link:focus-visible {
+    background: #501185;
+    color: #fff;
+    box-shadow: 0 6px 14px rgb(40 0 70 / 24%);
+    transform: translateY(-2px);
+}
+
+.menu-link:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.drink-art {
+    position: absolute;
+    z-index: 1;
+    top: 17%;
+    left: 1%;
+    width: min(31%, 330px);
+    height: 62%;
+    object-fit: contain;
+    object-position: center;
+    transform: rotate(-7deg);
+    filter: drop-shadow(0 12px 12px rgb(54 0 67 / 16%));
+}
+
+.coconut-art {
+    position: absolute;
+    z-index: 1;
+    top: 18%;
+    right: 1%;
+    width: min(13%, 145px);
+    height: 36%;
+    object-fit: contain;
+    object-position: center;
+    opacity: .58;
+}
+
+.foliage {
+    position: absolute;
+    z-index: 1;
+    bottom: -3%;
+    width: 39%;
+    max-height: 34%;
+    object-fit: contain;
+    object-position: bottom;
+    pointer-events: none;
+}
+
+.foliage-left {
+    left: -5%;
+    transform: rotate(12deg);
+}
+
+.foliage-right {
+    right: -5%;
+    transform: scaleX(-1) rotate(12deg);
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 9px;
+    }
+
+    .landing-frame {
+        --header-height: clamp(62px, 15%, 82px);
+
+        height: min(760px, max(360px, calc(100svh - 18px)));
+    }
+
+    .white-stage {
+        border-radius: 0 0 50% 50% / 0 0 5% 5%;
+    }
+
+    .center-shield {
+        top: 10%;
+        max-height: 47%;
+    }
+
+    .menu-actions {
+        top: 64%;
+        width: min(260px, 64%);
+    }
+
+    .menu-link {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .drink-art {
+        top: 21%;
+        left: -5%;
+        width: 37%;
+        height: 48%;
+        opacity: .88;
+    }
+
+    .coconut-art {
+        top: 22%;
+        right: -3%;
+        width: 17%;
+        height: 31%;
+        opacity: .48;
+    }
+
+    .foliage {
+        bottom: 0;
+        width: 50%;
+        max-height: 25%;
+    }
+}
+
+@media (max-width: 390px) {
+    .menu-actions {
+        width: 70%;
+    }
+
+    .drink-art {
+        left: -10%;
+        width: 42%;
+    }
+}
