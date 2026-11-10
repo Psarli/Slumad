@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26003d">
+  <title>Slumad | Registrar venda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css?v=1">
+  <link rel="stylesheet" href="../css/reg_venda.css?v=3">
+</head>
+<body>
+  <main class="sales-frame">
+    <header class="brand-bar">
+      <a class="brand-home" href="landing.html" aria-label="Slumad - início">
+        <img class="brand-shield" src="../imagens/logo.png" alt="Logo Slumad Açaí">
+        <span class="brand-name">Slumad</span>
+      </a>
+      <nav class="top-navigation" aria-label="Navegação principal">
+        <a href="relatorio.html">Relatórios</a>
+        <a href="cad_prod.html">Cadastro de Produtos</a>
+      </nav>
+    </header>
+
+    <section class="sales-area" aria-label="Registro de venda">
+      <form class="sale-form">
+        <label class="sr-only" for="produto">Produto</label>
+        <select class="product-picker" id="produto" name="produto">
+          <option value="acai-300ml">Açaí 300ml</option>
+          <option value="acai-500ml">Açaí 500ml</option>
+          <option value="acai-700ml">Açaí 700ml</option>
+          <option value="refrigerante">Refrigerante (Diversos Latinha)</option>
+          <option value="salgadinho">Salgadinho</option>
+          <option value="doces">Doces (Balas)</option>
+        </select>
+
+        <div class="sale-card">
+          <h1>Informe produto a vender</h1>
+          <div class="form-row">
+            <label for="quantidade">Quantidade</label>
+            <input id="quantidade" name="quantidade" type="number" min="1" step="1">
+          </div>
+          <div class="form-row">
+            <label for="valor-unitario">Valor unitário</label>
+            <input id="valor-unitario" name="valorUnitario" type="number" min="0" step="0.01">
+          </div>
+          <button class="sell-button" type="button">Vender</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
