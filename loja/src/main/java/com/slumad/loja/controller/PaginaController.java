@@ -3,6 +3,7 @@ package com.slumad.loja.controller;
 
 import com.slumad.loja.model.Produto;
 import com.slumad.loja.repository.ProdutoRepository;
+import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,13 +18,19 @@ public class PaginaController {
         this.produtoRepository = produtoRepository;
     }
 
+    @GetMapping("/")
+    public String abrirInicio() {
+        return "redirect:/html/landing.html";
+    }
+
     // Abre o cadastro e lista os produtos
-    @GetMapping("/cadastro")
+    @GetMapping({"/cadastro", "/html/cad_prod.html"})
     public String abrirCadastro(
             @RequestParam(required = false) Integer id,
             Model model) {
 
-        model.addAttribute("produtos", produtoRepository.findAll());
+        List<Produto> produtos = produtoRepository.findAll();
+        model.addAttribute("produtos", produtos);
 
         if (id != null) {
             produtoRepository.findById(id).ifPresent(produto ->

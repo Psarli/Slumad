@@ -1,55 +1,126 @@
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#26003d">
+
   <title>Slumad | Registrar venda</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/common.css?v=1">
-  <link rel="stylesheet" href="../css/reg_venda.css?v=3">
+
+  <link rel="stylesheet" href="../css/common.css?v=1" th:href="@{/css/common.css(v=1)}">
+  <link rel="stylesheet" href="../css/reg_venda.css?v=4" th:href="@{/css/reg_venda.css(v=4)}">
 </head>
+
 <body>
   <main class="sales-frame">
+
     <header class="brand-bar">
-      <a class="brand-home" href="/html/landing.html" aria-label="Slumad - início">
-        <img class="brand-shield" src="../imagens/logo.png" alt="Logo Slumad Açaí">
+      <a class="brand-home"
+        href="/html/landing.html"
+         th:href="@{/html/landing.html}"
+         aria-label="Slumad - início">
+
+        <img class="brand-shield"
+             src="../imagens/logo.png"
+             th:src="@{/imagens/logo.png}"
+             alt="Logo Slumad Açaí">
+
         <span class="brand-name">Slumad</span>
       </a>
+
       <nav class="top-navigation" aria-label="Navegação principal">
-        <a href="/relatorios">Relatórios</a>
-        <a href="/cadastro">Cadastro de Produtos</a>
+        <a href="/html/relatorio.html" th:href="@{/html/relatorio.html}">Relatórios</a>
+        <a href="/html/cad_prod.html" th:href="@{/html/cad_prod.html}">Cadastro de Produtos</a>
       </nav>
     </header>
 
     <section class="sales-area" aria-label="Registro de venda">
-      <form class="sale-form">
+
+      <!-- Formulário de venda e consulta de preço -->
+      <form class="sale-form"
+            th:action="@{/vendas/registrar}"
+            method="post">
+
         <label class="sr-only" for="produto">Produto</label>
-        <select class="product-picker" id="produto" name="produto">
-          <option value="acai-300ml">Açaí 300ml</option>
-          <option value="acai-500ml">Açaí 500ml</option>
-          <option value="acai-700ml">Açaí 700ml</option>
-          <option value="refrigerante">Refrigerante (Diversos Latinha)</option>
-          <option value="salgadinho">Salgadinho</option>
-          <option value="doces">Doces (Balas)</option>
+
+        <!-- Produtos cadastrados no MySQL -->
+        <select class="product-picker"
+                id="produto"
+                name="idProduto"
+                required>
+
+          <option value="">Selecione um produto</option>
+
+          <option th:each="produto : ${produtos}"
+                  th:value="${produto.idProduto}"
+                  th:text="${produto.nome}"
+                  th:selected="${selecionado != null and selecionado.idProduto == produto.idProduto}">
+          </option>
+
         </select>
 
+        <!-- Caixa principal de venda -->
         <div class="sale-card">
+
           <h1>Informe produto a vender</h1>
+
           <div class="form-row">
             <label for="quantidade">Quantidade</label>
-            <input id="quantidade" name="quantidade" type="number" min="1" step="1">
+
+            <input id="quantidade"
+                   name="quantidade"
+                   type="number"
+                   min="1"
+                   step="1"
+                   required>
           </div>
+
           <div class="form-row">
             <label for="valor-unitario">Valor unitário</label>
-            <input id="valor-unitario" name="valorUnitario" type="number" min="0" step="0.01">
+
+            <input id="valor-unitario"
+                   name="valorUnitario"
+                   type="number"
+                   min="0"
+                   step="0.01"
+                   th:value="${selecionado != null ? selecionado.precoAtual : ''}"
+                   placeholder="Preço definido no cadastro"
+                   readonly>
           </div>
-          <button class="sell-button" type="button">Vender</button>
+
+          <!-- Registra a venda -->
+          <button class="sell-button" type="submit">
+            Vender
+          </button>
+
+          <!-- Mensagens retornadas pelo Java -->
+          <p th:if="${sucesso != null}"
+             th:text="${sucesso}">
+          </p>
+
+          <p th:if="${erro != null}"
+             th:text="${erro}">
+          </p>
+
         </div>
+
+        <!-- Consulta o preço sem registrar uma venda -->
+        <button class="sell-button consult-price-button"
+                type="submit"
+                formmethod="get"
+                th:formaction="@{/vendas}"
+                formnovalidate>
+          Consultar preço
+        </button>
+
       </form>
+
     </section>
   </main>
 </body>

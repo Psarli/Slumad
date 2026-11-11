@@ -27,7 +27,7 @@ public class VendaController {
     }
 
     // Abre a página e carrega os produtos do MySQL
-    @GetMapping("/vendas")
+    @GetMapping({"/vendas", "/html/reg_venda.html"})
     public String abrirVendas(
             @RequestParam(required = false) Integer idProduto,
             Model model) {

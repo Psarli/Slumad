@@ -27,7 +27,7 @@ public class RelatorioController {
         this.vendaRepository = vendaRepository;
     }
 
-    @GetMapping("/relatorios")
+        @GetMapping({"/relatorios", "/html/relatorio.html"})
     public String abrirRelatorios(
             @RequestParam(required = false) Integer idProduto,
             @RequestParam(required = false) LocalDate dataInicio,
