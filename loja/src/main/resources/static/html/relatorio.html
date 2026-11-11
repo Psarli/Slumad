@@ -1,0 +1,106 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26003d">
+  <title>Slumad | Relatórios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css?v=1">
+  <link rel="stylesheet" href="../css/relatorio.css?v=2">
+</head>
+<body>
+  <main class="page-frame">
+    <header class="brand-bar">
+      <a class="brand-home" href="/html/landing.html" aria-label="Slumad - início">
+        <img class="brand-shield" src="../imagens/logo.png" alt="Logo Slumad Açaí">
+        <span class="brand-name">Slumad</span>
+      </a>
+      <nav class="top-navigation" aria-label="Navegação principal">
+        <a href="/vendas">Registrar Venda</a>
+        <a href="/cadastro">Cadastro de Produtos</a>
+      </nav>
+    </header>
+
+    <section class="content-area" aria-label="Relatórios">
+      <form class="filter-form">
+        <h1>Informe os dados do Filtro</h1>
+        <div class="form-row">
+          <label for="produto">Produto cadastrado</label>
+          <select id="produto" name="produto">
+            <option value="">Selecione um produto</option>
+            <option value="acai-300ml">Açaí 300ml</option>
+            <option value="acai-500ml">Açaí 500ml</option>
+            <option value="acai-700ml">Açaí 700ml</option>
+            <option value="refrigerante">Refrigerante (Diversos Latinha)</option>
+            <option value="salgadinho">Salgadinho</option>
+            <option value="doces">Doces (Balas)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="data-inicio">Data início</label>
+          <input id="data-inicio" name="dataInicio" type="date">
+        </div>
+        <div class="form-row">
+          <label for="data-final">Data final</label>
+          <input id="data-final" name="dataFinal" type="date">
+        </div>
+        <div class="filter-actions">
+          <button class="secondary-button" type="reset">Limpar</button>
+          <button class="secondary-button" type="submit">Filtrar</button>
+          <button class="primary-button full-button" type="button">Filtrar tudo</button>
+        </div>
+      </form>
+
+      <div class="report-column">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Quantidade</th>
+              <th>Caixa Saída</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" name="relatorio-id-1" readonly></td>
+              <td><input type="text" name="relatorio-quantidade-1" readonly></td>
+              <td><input type="text" name="relatorio-saida-1" readonly></td>
+            </tr>
+            <tr>
+              <td><input type="text" name="relatorio-id-2" readonly></td>
+              <td><input type="text" name="relatorio-quantidade-2" readonly></td>
+              <td><input type="text" name="relatorio-saida-2" readonly></td>
+            </tr>
+            <tr>
+              <td><input type="text" name="relatorio-id-3" readonly></td>
+              <td><input type="text" name="relatorio-quantidade-3" readonly></td>
+              <td><input type="text" name="relatorio-saida-3" readonly></td>
+            </tr>
+            <tr>
+              <td><input type="text" name="relatorio-id-4" readonly></td>
+              <td><input type="text" name="relatorio-quantidade-4" readonly></td>
+              <td><input type="text" name="relatorio-saida-4" readonly></td>
+            </tr>
+            <tr>
+              <td><input type="text" name="relatorio-id-5" readonly></td>
+              <td><input type="text" name="relatorio-quantidade-5" readonly></td>
+              <td><input type="text" name="relatorio-saida-5" readonly></td>
+            </tr>
+            <tr>
+              <td><input type="text" name="relatorio-id-6" readonly></td>
+              <td><input type="text" name="relatorio-quantidade-6" readonly></td>
+              <td><input type="text" name="relatorio-saida-6" readonly></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="total-value">Valor total Saída: <span></span></div>
+      </div>
+
+    </section>
+  </main>
+</body>
+</html>
