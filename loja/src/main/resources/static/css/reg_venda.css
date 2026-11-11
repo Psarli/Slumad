@@ -102,3 +102,11 @@
   border-color: var(--acai);
   color: var(--acai);
 }
+
+.consult-price-button {
+  position: absolute;
+  z-index: 2;
+  top: 540px;
+  left: 830px;
+  width: 900px;
+}

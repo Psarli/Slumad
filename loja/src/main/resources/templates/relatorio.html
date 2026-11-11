@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26003d">
+
+  <title>Slumad | Relatórios</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/common.css(v=1)}">
+  <link rel="stylesheet" th:href="@{/css/relatorio.css(v=2)}">
+</head>
+
+<body>
+  <main class="page-frame">
+
+    <header class="brand-bar">
+
+      <a class="brand-home" th:href="@{/html/landing.html}" aria-label="Slumad - início">
+
+        <img class="brand-shield" th:src="@{/imagens/logo.png}" alt="Logo Slumad Açaí">
+
+        <span class="brand-name">Slumad</span>
+      </a>
+
+      <nav class="top-navigation" aria-label="Navegação principal">
+        <a th:href="@{/vendas}">Registrar Venda</a>
+        <a th:href="@{/cadastro}">Cadastro de Produtos</a>
+      </nav>
+
+    </header>
+
+    <section class="content-area" aria-label="Relatórios">
+
+      <!-- Formulário de filtros -->
+      <form class="filter-form" th:action="@{/relatorios}" method="get">
+
+        <h1>Informe os dados do Filtro</h1>
+
+        <div class="form-row">
+          <label for="produto">Produto cadastrado</label>
+
+          <select id="produto" name="idProduto">
+
+            <option value="">Selecione um produto</option>
+
+            <option th:each="produto : ${produtos}" th:value="${produto.idProduto}" th:text="${produto.nome}"
+              th:selected="${idProduto != null and idProduto == produto.idProduto}">
+            </option>
+
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="data-inicio">Data início</label>
+
+          <input id="data-inicio" name="dataInicio" type="date" th:value="${dataInicio}">
+        </div>
+
+        <div class="form-row">
+          <label for="data-final">Data final</label>
+
+          <input id="data-final" name="dataFinal" type="date" th:value="${dataFinal}">
+        </div>
+
+        <div class="filter-actions">
+
+
+          <button class="secondary-button" type="submit" formmethod="get" th:formaction="@{/relatorios/limpar}"
+            formnovalidate>
+            Limpar
+          </button>
+
+
+          <button class="secondary-button" type="submit">
+            Filtrar
+          </button>
+
+          <a class="primary-button full-button" th:href="@{/relatorios}">
+            Filtrar tudo
+          </a>
+
+        </div>
+
+      </form>
+
+      <!-- Resultado das vendas -->
+      <div class="report-column">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Quantidade</th>
+              <th>Caixa Saída</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr th:each="venda : ${vendas}">
+
+              <td>
+                <input type="text" th:value="${venda.idVenda}" readonly>
+              </td>
+
+              <td>
+                <input type="text" th:value="${venda.quantidade}" readonly>
+              </td>
+
+
+              <td>
+                <input type="text" th:value="${venda.valorUnitario.multiply(
+             new java.math.BigDecimal(venda.quantidade.toString())
+         )}" readonly>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+        <div class="total-value">
+          Valor total Saída:
+          <span th:text="${'R$ ' + total}">R$ 0,00</span>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+</body>
+
+</html>

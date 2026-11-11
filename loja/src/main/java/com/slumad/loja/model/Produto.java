@@ -1,4 +1,3 @@
-
 package com.slumad.loja.model;
 
 import java.math.BigDecimal;
@@ -24,6 +23,17 @@ public class Produto {
 
     @Column(name = "quantidade", nullable = false)
     private Integer quantidade;
+
+    @Column(name = "estoque", nullable = false)
+    private BigDecimal estoque;
+
+    public BigDecimal getEstoque() {
+        return estoque;
+    }
+
+    public void setEstoque(BigDecimal estoque) {
+        this.estoque = estoque;
+    }
 
     @Column(name = "preco_atual", nullable = false)
     private BigDecimal precoAtual;
