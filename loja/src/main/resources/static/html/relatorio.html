@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../css/common.css?v=1" th:href="@{/css/common.css(v=1)}">
-  <link rel="stylesheet" href="../css/relatorio.css?v=2" th:href="@{/css/relatorio.css(v=2)}">
+  <link rel="stylesheet" href="../css/common.css?v=6" th:href="@{/css/common.css(v=6)}">
+  <link rel="stylesheet" href="../css/relatorio.css?v=4" th:href="@{/css/relatorio.css(v=4)}">
+  <script src="../js/navbar.js" th:src="@{/js/navbar.js}" defer></script>
 </head>
 
 <body>
@@ -29,8 +30,13 @@
       </a>
 
       <nav class="top-navigation" aria-label="Navegação principal">
-        <a href="/html/reg_venda.html" th:href="@{/html/reg_venda.html}">Registrar Venda</a>
-        <a href="/html/cad_prod.html" th:href="@{/html/cad_prod.html}">Cadastro de Produtos</a>
+        <button class="nav-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="top-navigation-links" id="primary-navigation">
+          <a href="/html/reg_venda.html" th:href="@{/html/reg_venda.html}">Registrar Venda</a>
+          <a href="/html/cad_prod.html" th:href="@{/html/cad_prod.html}">Cadastro de Produtos</a>
+        </div>
       </nav>
 
     </header>
@@ -136,6 +142,11 @@
 
     </section>
   </main>
+  <a class="secondary-button home-button"
+     href="/html/landing.html"
+     th:href="@{/html/landing.html}">
+    Pagina Principal
+  </a>
 </body>
 
 </html>

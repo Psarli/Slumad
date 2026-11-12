@@ -1,15 +1,14 @@
 .sales-frame {
   position: relative;
-  width: 1920px;
-  height: 1080px;
-  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
 }
 
 
 .sales-area {
   position: relative;
-  height: 900px;
-  padding-top: 140px;
+  min-height: calc(100vh - 180px);
+  padding: 100px 0 200px;
 }
 
 .sales-area::after {
@@ -35,65 +34,68 @@
 }
 
 .product-picker {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: 145px;
-  left: 90px;
-  width: 620px;
-  height: 112px;
-  padding: 0 18px;
+  width: 100%;
+  min-width: 0;
+  min-height: 180px;
+  padding: 0 45px;
   border: 1px solid #9aa2a9;
   border-radius: 6px;
   background: #e2e5e8;
-  font-size: 20px;
+  font-size: 50px;
+  text-overflow: ellipsis;
 }
 
 .sale-card {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: 140px;
-  left: 830px;
-  width: 900px;
-  padding: 22px 24px;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(280px, 48vh, 560px);
+  padding: 55px clamp(40px, 5vw, 60px);
   border: 2px solid #555;
   background: #fff;
 }
 
 .sale-card h1 {
-  margin: 0 0 28px;
-  font-size: 32px;
+  margin: 0 0 70px;
+  font-size: 80px;
+  line-height: 1.1;
   font-weight: 400;
 }
 
 .form-row {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 44px;
-  margin-bottom: 20px;
+  grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+  gap: clamp(40px, 3vw, 60px);
+  margin-bottom: 50px;
 }
 
 .form-row label {
-  padding: 8px;
+  padding: 20px;
   background: #d9d9d9;
-  font-size: 20px;
+  font-size: 50px;
+  line-height: 1.1;
 }
 
 .form-row input {
-  height: 56px;
+  height: 140px;
   width: 100%;
-  padding: 0 12px;
+  padding: 0 30px;
   border: 0;
   background: #d9d9d9;
-  font: inherit;
+  font: 40px/1.1 Arial, sans-serif;
 }
 
 .sell-button {
   width: 100%;
-  height: 82px;
-  border: 2px solid #888;
-  border-radius: 24px;
+  min-height: 205px;
+  padding: 30px;
+  border: 5px solid #888;
+  border-radius: 60px;
   background: #fff;
-  font: 28px Georgia, serif;
+  font: 70px/1.1 Georgia, serif;
   cursor: pointer;
 }
 
@@ -103,10 +105,75 @@
   color: var(--acai);
 }
 
+.sale-card .secondary-button {
+  width: 100%;
+  margin-top: 40px;
+}
+
 .consult-price-button {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: 540px;
-  left: 830px;
-  width: 900px;
+  grid-column: 2;
+  width: 100%;
+  margin-top: -8px;
+}
+
+.sale-form {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 60px clamp(40px, 5vw, 120px);
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 var(--safe-gutter);
+}
+
+@media (max-width: 900px) {
+  .sale-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 50px;
+  }
+
+  .consult-price-button {
+    grid-column: 1;
+    margin-top: -12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sales-area {
+    padding-top: 60px;
+  }
+
+  .sale-form {
+    gap: 40px;
+    padding: 0 var(--safe-gutter);
+  }
+
+  .product-picker {
+    min-height: 140px;
+    padding: 0 32px;
+    font-size: 40px;
+  }
+
+  .sale-card {
+    padding: 35px 28px;
+  }
+
+  .sale-card h1 {
+    margin-bottom: 50px;
+    font-size: 60px;
+    line-height: 1.1;
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .sell-button {
+    min-height: 160px;
+    font-size: 55px;
+  }
 }
