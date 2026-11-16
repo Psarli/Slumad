@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../css/common.css?v=6" th:href="@{/css/common.css(v=6)}">
-  <link rel="stylesheet" href="../css/reg_venda.css?v=8" th:href="@{/css/reg_venda.css(v=8)}">
+  <link rel="stylesheet" href="../css/common.css?v=34" th:href="@{/css/common.css(v=34)}">
+  <link rel="stylesheet" href="../css/reg_venda.css?v=18" th:href="@{/css/reg_venda.css(v=18)}">
   <script src="../js/navbar.js" th:src="@{/js/navbar.js}" defer></script>
 </head>
 
@@ -48,7 +48,7 @@
 
     <section class="sales-area" aria-label="Registro de venda">
 
-      <!-- Formulário de venda e consulta de preço -->
+      <!-- Formulário de venda -->
       <form class="sale-form"
             th:action="@{/vendas/registrar}"
             method="post">
@@ -106,24 +106,11 @@
           </button>
 
           <!-- Mensagens retornadas pelo Java -->
-          <p th:if="${sucesso != null}"
-             th:text="${sucesso}">
-          </p>
+          <p th:if="${sucesso != null}" th:text="${sucesso}"></p>
 
-          <p th:if="${erro != null}"
-             th:text="${erro}">
-          </p>
+          <p th:if="${erro != null}" th:text="${erro}"></p>
 
         </div>
-
-        <!-- Consulta o preço sem registrar uma venda -->
-        <button class="sell-button consult-price-button"
-                type="submit"
-                formmethod="get"
-                th:formaction="@{/vendas}"
-                formnovalidate>
-          Consultar preço
-        </button>
 
       </form>
 

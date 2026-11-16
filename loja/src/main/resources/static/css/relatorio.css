@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background: #fff;
+  background: transparent;
 }
 
 
@@ -65,7 +65,7 @@
   height: 110px;
   border: 0;
   background: var(--field);
-  font: 40px/1.1 Arial, sans-serif;
+  font: 40px/1.1 Georgia, serif;
 }
 
 .filter-actions {
@@ -113,7 +113,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  font: 40px/1.1 Arial, sans-serif;
+  font: 40px/1.1 Georgia, serif;
   text-align: center;
   text-overflow: ellipsis;
 }
@@ -174,5 +174,74 @@
   .total-value {
     height: auto;
     min-height: 140px;
+  }
+}
+
+@media (min-width: 1000px) and (max-height: 1400px) {
+  .content-area {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px var(--safe-gutter) 80px;
+  }
+
+  .filter-form {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .filter-form h1 {
+    margin-bottom: 14px;
+    font-size: 34px;
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .form-row label {
+    padding: 8px;
+    font-size: 22px;
+  }
+
+  .form-row input,
+  .form-row select {
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .filter-actions {
+    gap: 10px;
+  }
+
+  .data-table {
+    min-width: 0;
+  }
+
+  .data-table th,
+  .data-table td,
+  .data-table td input {
+    height: 64px;
+  }
+
+  .data-table th {
+    font-size: 22px;
+  }
+
+  .data-table td input {
+    padding: 0 6px;
+    font-size: 18px;
+  }
+
+  .total-value {
+    min-height: 0;
+    margin-top: 12px;
+    padding: 10px 14px;
+    font-size: 22px;
+  }
+
+  .total-value span {
+    width: 100%;
   }
 }

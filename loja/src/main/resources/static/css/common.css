@@ -3,6 +3,17 @@
   --deep-acai: #200039;
   --gold: #ffd400;
   --field: #d9d9d9;
+  --purple-surface-light: #d0b1e6;
+  --purple-surface: #b982d1;
+  --purple-surface-dark: #501185;
+  --screen-background: linear-gradient(
+    to top,
+    #d0b1e6 2%,
+    #c498dd 28%,
+    #b982d1 65%,
+    #cc8ebf 86%,
+    #e7bd7a 100%
+  );
   --safe-gutter: 5vw;
   --brand-size: 72px;
 }
@@ -15,8 +26,9 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background: #fff;
-  font-family: Arial, sans-serif;
+  background: var(--screen-background);
+  background-attachment: fixed;
+  font-family: Georgia, serif;
   font-size: 40px;
   line-height: 1.15;
 }
@@ -44,8 +56,11 @@ body {
 }
 
 .brand-shield {
+  box-sizing: content-box;
   width: 110px;
   height: 155px;
+  padding-top: 5%;
+  padding-bottom: 5%;
   object-fit: contain;
   opacity: 1;
 }
@@ -68,7 +83,7 @@ body {
 .top-navigation-links {
   display: flex;
   flex: 1 1 auto;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
   gap: clamp(12px, 2vw, 32px);
@@ -76,45 +91,28 @@ body {
 
 .top-navigation-links a {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   min-height: 140px;
   padding: 20px 40px;
-  border: 2px solid #fff;
+  border: 1px solid var(--gold);
   border-radius: 45px;
   background: transparent;
   color: #fff;
-  font: 55px/1.1 Georgia, serif;
-  overflow-wrap: anywhere;
+  font: 55px/1.1 "Julius Sans One", sans-serif;
+  white-space: nowrap;
   text-decoration: none;
   transition: 160ms ease;
+  zoom: 0.7;
 }
 
 .nav-toggle {
   display: none;
 }
 
-@media (max-width: 720px) {
-  :root {
-    --brand-size: 44px;
-  }
-
+@media (max-width: 1320px) {
   .brand-bar {
-    justify-content: center;
-    min-height: 140px;
-    padding: 12px var(--safe-gutter);
-  }
-
-  .brand-home {
-    gap: 12px;
-  }
-
-  .brand-shield {
-    width: 72px;
-    height: 96px;
-  }
-
-  .brand-name {
-    font-size: var(--brand-size);
+    flex-wrap: nowrap;
   }
 
   .top-navigation {
@@ -126,7 +124,7 @@ body {
     width: 64px;
     height: 64px;
     place-items: center;
-    border: 2px solid #fff;
+    border: 1px solid var(--gold);
     border-radius: 4px;
     background: transparent;
     cursor: pointer;
@@ -182,9 +180,41 @@ body {
   }
 }
 
+@media (max-width: 720px) {
+  :root {
+    --brand-size: 44px;
+  }
+
+  .brand-bar {
+    justify-content: center;
+    min-height: 140px;
+    padding: 12px var(--safe-gutter);
+  }
+
+  .brand-home {
+    gap: 12px;
+  }
+
+  .brand-shield {
+    width: 72px;
+    height: 96px;
+  }
+
+  .brand-name {
+    font-size: var(--brand-size);
+  }
+
+}
+
 .top-navigation-links a:hover,
 .top-navigation-links a:focus-visible {
-  background: #501185;
+  background: linear-gradient(
+    to top,
+    var(--gold) 0%,
+    var(--acai) 12%,
+    #260044 100%
+  );
+  box-shadow: inset 0 -8px 0 var(--gold);
 }
 
 .nav-toggle:focus-visible,
@@ -224,9 +254,9 @@ body {
   min-height: 140px;
   height: auto;
   padding: 20px 40px;
-  border: 1px solid #888;
+  border: 1px solid var(--gold);
   border-radius: 45px;
-  background: #fff;
+  background: var(--purple-surface-light);
   color: #111;
   font: 55px/1.1 Georgia, serif;
   place-items: center;
@@ -235,11 +265,61 @@ body {
   text-align: center;
   overflow-wrap: anywhere;
   text-decoration: none;
+  transition: 160ms ease;
 }
 
-.primary-button { border-width: 2px; }
+.primary-button {
+  border-width: 2px;
+  background: var(--acai);
+  color: #fff;
+  font-family: "Julius Sans One", sans-serif;
+}
 
-.secondary-button { border-color: var(--acai); }
+.secondary-button { border-color: var(--gold); }
+
+.primary-button:hover,
+.primary-button:focus-visible,
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  border-color: var(--gold);
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background: var(--purple-surface-light);
+  color: #111;
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  background: var(--acai);
+  color: #fff;
+}
+
+button.primary-button,
+button.secondary-button,
+button.sell-button,
+.nav-toggle,
+.home-button,
+.filter-form .full-button {
+  border-color: #fff;
+}
+
+button.primary-button:hover,
+button.primary-button:focus-visible,
+button.secondary-button:hover,
+button.secondary-button:focus-visible,
+button.sell-button:hover,
+button.sell-button:focus-visible,
+.nav-toggle:hover,
+.nav-toggle:focus-visible,
+.home-button:hover,
+.home-button:focus-visible,
+.filter-form .full-button:hover,
+.filter-form .full-button:focus-visible {
+  border-color: var(--gold);
+  box-shadow: inset 0 -8px 0 var(--gold);
+}
 
 .home-button {
   position: fixed;
@@ -254,5 +334,135 @@ body {
     min-height: 100px;
     padding: 16px 24px;
     font-size: 40px;
+  }
+}
+
+.content-area > .product-form,
+.content-area > .filter-form,
+.content-area > .table-column,
+.content-area > .report-column,
+.sale-form,
+.options-list,
+.hero-content,
+.home-button {
+  zoom: 0.8;
+}
+
+.menu-link,
+.option-link {
+  zoom: 0.7;
+}
+
+.product-form .primary-button,
+.product-form .secondary-button,
+.table-column .secondary-button,
+.filter-form .primary-button,
+.filter-form .secondary-button,
+.sale-form .sell-button,
+.home-button {
+  zoom: 0.7;
+}
+
+.page-frame .data-table {
+  background: var(--purple-surface-light);
+}
+
+.page-frame .data-table th,
+.page-frame .data-table td {
+  border-color: #fff;
+}
+
+.page-frame .data-table th {
+  background: var(--acai);
+  color: #fff;
+  font-family: "Julius Sans One", sans-serif;
+}
+
+.page-frame .data-table tbody tr:nth-child(odd) td {
+  background: var(--purple-surface-light);
+  color: #111;
+}
+
+.page-frame .data-table tbody tr:nth-child(even) td {
+  background: var(--purple-surface);
+  color: #111;
+}
+
+.page-frame .data-table td a,
+.page-frame .data-table td input {
+  color: #111;
+}
+
+.page-frame .total-value {
+  border-color: #fff;
+  background: var(--purple-surface-light);
+  color: #111;
+}
+
+.page-frame .total-value span {
+  border-color: #fff;
+}
+
+.page-frame .product-form,
+.page-frame .filter-form,
+.sales-frame .sale-card {
+  border-color: #fff;
+  background: var(--purple-surface-light);
+}
+
+.page-frame .form-row label,
+.sales-frame .form-row label {
+  border: 1px solid #fff;
+  background: var(--purple-surface-dark);
+  color: #fff;
+  font-family: "Julius Sans One", sans-serif;
+}
+
+.page-frame .form-row input,
+.page-frame .form-row select,
+.sales-frame .form-row input {
+  border: 1px solid #fff;
+  background: var(--purple-surface-light);
+  color: #111;
+}
+
+.page-frame .form-row select,
+.sales-frame .product-picker {
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background-color: var(--purple-surface-light);
+  color: #111;
+  font-family: Georgia, serif;
+  color-scheme: light;
+}
+
+.page-frame .form-row select option,
+.sales-frame .product-picker option {
+  background-color: var(--purple-surface-light);
+  color: #111;
+  font-family: inherit;
+}
+
+.page-frame .form-row select:focus-visible,
+.sales-frame .product-picker:focus-visible {
+  outline: 2px solid var(--acai);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1000px) and (max-height: 1400px) {
+  .home-button {
+    bottom: 12px;
+    width: min(260px, 30vw);
+    min-height: 0;
+    padding: 6px 12px;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1100px) and (max-height: 1400px) {
+  .page-frame .content-area::after,
+  .sales-frame .sales-area::after {
+    position: fixed;
+    height: clamp(180px, 28vh, 360px);
   }
 }
