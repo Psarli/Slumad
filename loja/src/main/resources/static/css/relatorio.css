@@ -1,3 +1,4 @@
+/* Formulário de filtros do relatório */
 .formulario-filtro {
   position: relative;
   z-index: 2;
@@ -37,6 +38,7 @@
 
 .botao-largura-total { grid-column: 1 / -1; }
 
+/* Tabela de vendas filtradas, total e exportação */
 .tabela-dados {
   min-width: 1050px;
 }
@@ -67,6 +69,7 @@
   font-size: 38.5px;
 }
 
+/* Ajustes do relatório para telas menores */
 @media (max-width: 600px) {
   .formulario-filtro {
     padding: 35px 28px;
@@ -96,6 +99,7 @@
   }
 }
 
+/* Impressão do relatório e salvamento em PDF */
 @media print {
   @page { margin: 16mm; }
 
@@ -177,6 +181,7 @@
   }
 }
 
+/* Ajustes compactos para telas médias e baixas */
 @media (min-width: 1000px) and (max-height: 1400px) {
   .formulario-filtro {
     min-height: 0;

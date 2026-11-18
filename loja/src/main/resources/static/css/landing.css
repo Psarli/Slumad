@@ -1,3 +1,4 @@
+/* Estrutura e marca da página inicial */
 .quadro-inicial {
   position: relative;
   display: flex;
@@ -29,6 +30,7 @@
   text-shadow: 0 2px 7px rgb(0 0 0 / 48%);
 }
 
+/* Área de destaque e link de acesso */
 .area-destaque {
   position: relative;
   flex: 1 0 auto;
@@ -69,6 +71,7 @@
   border-color: var(--gold);
 }
 
+/* Ajustes da página inicial para telas menores */
 @media (max-width: 720px) {
   .quadro-inicial .barra-marca {
     flex-basis: 120px;

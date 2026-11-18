@@ -1,3 +1,4 @@
+/* Página com as opções principais do sistema */
 .quadro-opcoes {
   position: relative;
   width: 100%;
@@ -24,6 +25,7 @@
   place-items: center;
 }
 
+/* Ajustes das opções em telas menores */
 @media (max-width: 720px) {
   .lista-opcoes {
     min-height: calc(100vh - 140px);

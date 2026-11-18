@@ -16,6 +16,7 @@ Projeto desenvolvido em equipe por estudantes do curso de Sistemas de Informaç�
 - Maven Wrapper
 - GitHub Copilot
   - Uso para criação de Export PDF, Checagem de erros
+  - Uso para ajuste de responsabilidade visual dos elementos do projeto
 
 ## Funcionalidades
 

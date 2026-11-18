@@ -1,3 +1,4 @@
+/* Estrutura da tela de registro de vendas */
 .quadro-vendas {
   position: relative;
   width: 100%;
@@ -25,6 +26,7 @@
   pointer-events: none;
 }
 
+/* Acessibilidade, seleção de produto e cartão da venda */
 .apenas-leitor-tela {
   position: absolute;
   width: 1px;
@@ -86,6 +88,7 @@
   font: 40px/1.1 Georgia, serif;
 }
 
+/* Botão de confirmação e formulário de venda */
 .botao-vender {
   width: 100%;
   min-height: 140px;
@@ -123,6 +126,7 @@
   padding: 0 var(--safe-gutter);
 }
 
+/* Layout da venda em telas médias */
 @media (max-width: 900px) {
   .formulario-venda {
     grid-template-columns: minmax(0, 1fr);
@@ -131,6 +135,7 @@
 
 }
 
+/* Ajustes da venda para telas menores */
 @media (max-width: 600px) {
   .area-vendas {
     padding-top: 60px;
@@ -168,6 +173,7 @@
   }
 }
 
+/* Ajustes compactos para telas médias e baixas */
 @media (min-width: 1000px) and (max-height: 1400px) {
   .area-vendas {
     padding: 16px 0 80px;

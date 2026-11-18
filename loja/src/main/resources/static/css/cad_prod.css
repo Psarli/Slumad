@@ -1,3 +1,4 @@
+/* Formulário de cadastro e edição de produtos */
 .formulario-produto {
   position: relative;
   z-index: 2;
@@ -36,6 +37,7 @@
   gap: 50px;
 }
 
+/* Tabela de resposta dos produtos cadastrados */
 .tabela-dados {
   min-width: 1400px;
 }
@@ -45,6 +47,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Ajustes para telas menores */
 @media (max-width: 600px) {
   .formulario-produto {
     padding: 35px 28px;
@@ -71,6 +74,7 @@
   }
 }
 
+/* Ajustes compactos para telas médias e baixas */
 @media (min-width: 1000px) and (max-height: 1400px) {
   .formulario-produto {
     min-height: 0;

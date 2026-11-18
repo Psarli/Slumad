@@ -1,3 +1,4 @@
+/* Paleta, dimensões e estilos base do projeto */
 :root {
   --acai: #31005a;
   --deep-acai: #200039;
@@ -33,6 +34,7 @@ body {
   line-height: 1.15;
 }
 
+/* Estrutura das páginas e fundos decorativos */
 .quadro-pagina {
   position: relative;
   width: 100%;
@@ -77,6 +79,7 @@ body {
   mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
 }
 
+/* Cabeçalho, identidade visual e navegação */
 .barra-marca {
   position: relative;
   z-index: 3;
@@ -153,6 +156,7 @@ body {
   display: none;
 }
 
+/* Menu compacto para telas menores */
 @media (max-width: 1320px) {
   .barra-marca {
     flex-wrap: nowrap;
@@ -245,6 +249,7 @@ body {
 
 }
 
+/* Links de acesso e opções principais */
 .link-acesso,
 .link-opcao {
   min-width: 0;
@@ -276,6 +281,7 @@ body {
   transform: translateY(-2px);
 }
 
+/* Destaque de foco para navegação por teclado */
 .alternar-navegacao:focus-visible,
 .links-navegacao-principal a:focus-visible {
   outline: 3px solid var(--gold);
@@ -307,6 +313,7 @@ body {
   }
 }
 
+/* Botões padrão e estados de interação */
 .botao-secundario,
 .botao-primario {
   display: grid;
@@ -399,6 +406,7 @@ button.botao-vender:focus-visible,
   }
 }
 
+/* Escala e disposição das áreas de conteúdo */
 .area-conteudo > .formulario-produto,
 .area-conteudo > .formulario-filtro,
 .area-conteudo > .coluna-tabela,
@@ -420,6 +428,7 @@ button.botao-vender:focus-visible,
   zoom: 0.7;
 }
 
+/* Colunas de resultados e rótulos dos campos */
 .coluna-tabela,
 .coluna-relatorio {
   position: relative;
@@ -436,6 +445,7 @@ button.botao-vender:focus-visible,
   line-height: 1.1;
 }
 
+/* Estrutura visual compartilhada das tabelas */
 .tabela-dados {
   width: 100%;
   border-collapse: collapse;
@@ -469,6 +479,7 @@ button.botao-vender:focus-visible,
   text-overflow: ellipsis;
 }
 
+/* Cores das tabelas e do total dos relatórios */
 .quadro-pagina .tabela-dados {
   background: var(--purple-surface-light);
 }
@@ -509,6 +520,7 @@ button.botao-vender:focus-visible,
   border-color: #fff;
 }
 
+/* Aparência dos formulários, campos e opções */
 .quadro-pagina .formulario-produto,
 .quadro-pagina .formulario-filtro,
 .quadro-vendas .cartao-venda {
@@ -555,6 +567,7 @@ button.botao-vender:focus-visible,
   outline-offset: 2px;
 }
 
+/* Ajustes responsivos da área de conteúdo */
 @media (max-width: 1600px) {
   .area-conteudo {
     grid-template-columns: minmax(0, 1fr);
@@ -585,6 +598,7 @@ button.botao-vender:focus-visible,
   }
 }
 
+/* Ajuste dos fundos decorativos em telas menores */
 @media (max-width: 1100px) and (max-height: 1400px) {
   .quadro-pagina .area-conteudo::after,
   .quadro-vendas .area-vendas::after {
