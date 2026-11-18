@@ -135,6 +135,15 @@
   vertical-align: middle;
 }
 
+.export-button {
+  width: 100%;
+  min-height: 98px;
+  padding: 14px 28px;
+  margin-top: 20px;
+  border-radius: 31.5px;
+  font-size: 38.5px;
+}
+
 @media (max-width: 1600px) {
   .content-area {
     grid-template-columns: minmax(0, 1fr);
@@ -174,6 +183,89 @@
   .total-value {
     height: auto;
     min-height: 140px;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    min-height: 0;
+    overflow: visible;
+    background: #fff;
+    font-size: 12pt;
+  }
+
+  .page-frame {
+    min-height: 0;
+  }
+
+  .brand-bar,
+  .filter-form,
+  .home-button,
+  .export-button {
+    display: none !important;
+  }
+
+  .content-area {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .content-area::after {
+    display: none;
+  }
+
+  .report-column {
+    overflow: visible;
+    zoom: 1;
+  }
+
+  .data-table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .data-table th,
+  .data-table td {
+    height: auto;
+    padding: 8px;
+    border-color: #444;
+  }
+
+  .data-table th {
+    background: #eee;
+    color: #111;
+    font-family: Georgia, serif;
+  }
+
+  .data-table td input {
+    height: auto;
+    padding: 0;
+    font: inherit;
+  }
+
+  .page-frame .data-table,
+  .page-frame .data-table tbody tr:nth-child(odd) td,
+  .page-frame .data-table tbody tr:nth-child(even) td,
+  .page-frame .total-value {
+    background: #fff;
+    color: #111;
+  }
+
+  .page-frame .total-value {
+    min-height: 0;
+    margin-top: 16px;
+    padding: 12px;
+    border-color: #444;
+    font-size: 14pt;
+  }
+
+  .page-frame .total-value span {
+    border-color: #444;
   }
 }
 

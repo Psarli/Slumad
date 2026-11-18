@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/common.css?v=34" th:href="@{/css/common.css(v=34)}">
-  <link rel="stylesheet" href="../css/relatorio.css?v=9" th:href="@{/css/relatorio.css(v=9)}">
+  <link rel="stylesheet" href="../css/relatorio.css?v=10" th:href="@{/css/relatorio.css(v=10)}">
   <script src="../js/navbar.js" th:src="@{/js/navbar.js}" defer></script>
 </head>
 
@@ -137,6 +137,10 @@
           Valor total Saída:
           <span th:text="${'R$ ' + total}">R$ 0,00</span>
         </div>
+
+        <button class="secondary-button export-button" type="button" onclick="window.print()">
+          Exportar PDF
+        </button>
 
       </div>
 
