@@ -157,7 +157,7 @@ body {
 }
 
 /* Menu compacto para telas menores */
-@media (max-width: 1320px) {
+@media (max-width: 1440px) {
   .barra-marca {
     flex-wrap: nowrap;
   }
@@ -269,7 +269,9 @@ body {
 .link-acesso:hover,
 .link-acesso:focus-visible,
 .link-opcao:hover,
-.link-opcao:focus-visible {
+.link-opcao:focus-visible,
+.links-navegacao-principal a:hover,
+.links-navegacao-principal a:focus-visible {
   background: linear-gradient(
     to top,
     var(--gold) 0%,
