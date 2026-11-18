@@ -3,19 +3,26 @@ package com.slumad.loja.controller;
 
 import com.slumad.loja.model.Produto;
 import com.slumad.loja.repository.ProdutoRepository;
+import com.slumad.loja.repository.VendaRepository;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class PaginaController {
 
     private final ProdutoRepository produtoRepository;
+    private final VendaRepository vendaRepository;
 
-    public PaginaController(ProdutoRepository produtoRepository) {
+    public PaginaController(
+            ProdutoRepository produtoRepository,
+            VendaRepository vendaRepository) {
+
         this.produtoRepository = produtoRepository;
+        this.vendaRepository = vendaRepository;
     }
 
     @GetMapping("/")
@@ -70,12 +77,22 @@ public class PaginaController {
     // Exclui o produto selecionado
     @PostMapping("/cadastro/excluir")
     public String excluirProduto(
-            @RequestParam Integer idProduto) {
+            @RequestParam(required = false) Integer idProduto,
+            RedirectAttributes redirectAttributes) {
 
-        if (produtoRepository.existsById(idProduto)) {
-            produtoRepository.deleteById(idProduto);
+        if (idProduto == null || !produtoRepository.existsById(idProduto)) {
+            return "redirect:/cadastro";
         }
 
+        if (vendaRepository.existsByProduto_IdProduto(idProduto)) {
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    "Não é possível excluir um produto com vendas registradas."
+            );
+            return "redirect:/cadastro";
+        }
+
+        produtoRepository.deleteById(idProduto);
         return "redirect:/cadastro";
     }
 }

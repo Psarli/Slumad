@@ -42,6 +42,21 @@
   min-width: 1400px;
 }
 
+/* Estados de erro e tabela sem produtos */
+.mensagem-erro {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid #8b1e2d;
+  background: #fff3f3;
+  color: #721c24;
+  font-size: clamp(18px, 2vw, 30px);
+}
+
+.estado-vazio {
+  color: #111;
+  text-align: center;
+}
+
 .acoes-tabela {
   margin-top: 50px;
   grid-template-columns: repeat(2, minmax(0, 1fr));

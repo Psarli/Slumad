@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/common.css?v=37" th:href="@{/css/common.css(v=37)}">
-  <link rel="stylesheet" href="../css/cad_prod.css?v=12" th:href="@{/css/cad_prod.css(v=12)}">
+  <link rel="stylesheet" href="../css/cad_prod.css?v=13" th:href="@{/css/cad_prod.css(v=13)}">
   <script src="../js/navbar.js?v=2" th:src="@{/js/navbar.js(v=2)}" defer></script>
 </head>
 
@@ -125,6 +125,11 @@
       <!-- Tabela de produtos -->
       <div class="coluna-tabela">
 
+        <p class="mensagem-erro" role="alert"
+           th:if="${erro != null}"
+           th:text="${erro}">
+        </p>
+
         <table class="tabela-dados">
           <thead>
             <tr>
@@ -136,6 +141,10 @@
           </thead>
 
           <tbody>
+
+            <tr th:if="${#lists.isEmpty(produtos)}">
+              <td class="estado-vazio" colspan="4">Nenhum produto cadastrado.</td>
+            </tr>
 
             <tr th:each="produto : ${produtos}">
 

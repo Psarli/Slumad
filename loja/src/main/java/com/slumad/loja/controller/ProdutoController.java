@@ -3,6 +3,8 @@ package com.slumad.loja.controller;
 
 import com.slumad.loja.model.Produto;
 import com.slumad.loja.repository.ProdutoRepository;
+import com.slumad.loja.repository.VendaRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import java.util.List;
@@ -12,9 +14,14 @@ import java.util.List;
 public class ProdutoController {
 
     private final ProdutoRepository repository;
+    private final VendaRepository vendaRepository;
 
-    public ProdutoController(ProdutoRepository repository) {
+    public ProdutoController(
+            ProdutoRepository repository,
+            VendaRepository vendaRepository) {
+
         this.repository = repository;
+        this.vendaRepository = vendaRepository;
     }
 
     // Lista todos os produtos do banco
@@ -59,6 +66,10 @@ public class ProdutoController {
 
         if (!repository.existsById(id)) {
             return ResponseEntity.notFound().build();
+        }
+
+        if (vendaRepository.existsByProduto_IdProduto(id)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
 
         repository.deleteById(id);

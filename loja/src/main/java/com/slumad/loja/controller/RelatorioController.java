@@ -27,7 +27,7 @@ public class RelatorioController {
         this.vendaRepository = vendaRepository;
     }
 
-        @GetMapping({"/relatorios", "/html/relatorio.html"})
+    @GetMapping({"/relatorios", "/html/relatorio.html"})
     public String abrirRelatorios(
             @RequestParam(required = false) Integer idProduto,
             @RequestParam(required = false) LocalDate dataInicio,
@@ -76,10 +76,14 @@ public class RelatorioController {
         return "relatorio";
     }
 
-// Limpa os filtros e retorna à tela de relatórios
+    // Limpa os filtros e deixa o relatório sem resultados
     @GetMapping("/relatorios/limpar")
-    public String limparFiltros() {
-        return "redirect:/relatorios";
+    public String limparFiltros(Model model) {
+        model.addAttribute("produtos", produtoRepository.findAll());
+        model.addAttribute("vendas", List.of());
+        model.addAttribute("total", BigDecimal.ZERO);
+
+        return "relatorio";
     }
 
 }

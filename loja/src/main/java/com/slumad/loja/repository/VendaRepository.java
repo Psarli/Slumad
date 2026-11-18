@@ -6,4 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface VendaRepository extends JpaRepository<Venda, Integer> {
 
+    boolean existsByProduto_IdProduto(Integer idProduto);
 }
