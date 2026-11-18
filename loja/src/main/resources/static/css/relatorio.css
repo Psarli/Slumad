@@ -1,36 +1,4 @@
-.page-frame {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  background: transparent;
-}
-
-
-.content-area {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(24px, 4vw, 64px);
-  min-height: calc(100vh - 180px);
-  padding: 60px var(--safe-gutter) 200px;
-}
-
-.content-area::after {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: clamp(280px, 70vh, 780px);
-  background: var(--deep-acai);
-  content: "";
-  clip-path: inset(50% 0 0);
-  mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
-  pointer-events: none;
-}
-
-.filter-form {
+.formulario-filtro {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -40,27 +8,20 @@
   background: #fff;
 }
 
-.filter-form h1 {
+.formulario-filtro h1 {
   margin: 0 0 28px;
   font: 70px/1.1 Georgia, serif;
 }
 
-.form-row {
+.linha-formulario {
   display: grid;
   grid-template-columns: minmax(350px, 450px) minmax(0, 1fr);
   gap: 50px;
   margin-bottom: 50px;
 }
 
-.form-row label {
-  padding: 20px;
-  background: var(--field);
-  font-size: 50px;
-  line-height: 1.1;
-}
-
-.form-row input,
-.form-row select {
+.linha-formulario input,
+.linha-formulario select {
   min-width: 0;
   height: 110px;
   border: 0;
@@ -68,57 +29,19 @@
   font: 40px/1.1 Georgia, serif;
 }
 
-.filter-actions {
+.acoes-filtro {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 50px;
 }
 
-.full-button { grid-column: 1 / -1; }
+.botao-largura-total { grid-column: 1 / -1; }
 
-.report-column {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-}
-
-.data-table {
-  width: 100%;
+.tabela-dados {
   min-width: 1050px;
-  border-collapse: collapse;
-  table-layout: fixed;
-  background: #fff;
 }
 
-.data-table th,
-.data-table td {
-  height: 180px;
-  border: 1px solid #333;
-}
-
-.data-table th {
-  font: 50px/1.1 Georgia, serif;
-}
-
-.data-table td {
-  padding: 0;
-}
-
-.data-table td input {
-  width: 100%;
-  height: 180px;
-  padding: 0 30px;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font: 40px/1.1 Georgia, serif;
-  text-align: center;
-  text-overflow: ellipsis;
-}
-
-.total-value {
+.valor-total {
   min-height: 140px;
   margin-top: 50px;
   padding: 35px 40px;
@@ -128,14 +51,14 @@
   line-height: 1.1;
 }
 
-.total-value span {
+.valor-total span {
   display: inline-block;
   width: min(1050px, 100%);
   border-bottom: 1px solid #333;
   vertical-align: middle;
 }
 
-.export-button {
+.botao-exportar {
   width: 100%;
   min-height: 98px;
   padding: 14px 28px;
@@ -144,52 +67,37 @@
   font-size: 38.5px;
 }
 
-@media (max-width: 1600px) {
-  .content-area {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 50px;
-  }
-}
-
 @media (max-width: 600px) {
-  .content-area {
-    gap: 40px;
-    padding: 40px var(--safe-gutter) 200px;
-  }
-
-  .filter-form {
+  .formulario-filtro {
     padding: 35px 28px;
   }
 
-  .filter-form h1 {
+  .formulario-filtro h1 {
     font-size: 60px;
     line-height: 1.1;
   }
 
-  .form-row {
+  .linha-formulario {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
 
-  .filter-actions {
+  .acoes-filtro {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
   }
 
-  .data-table th {
+  .tabela-dados th {
     font-size: 40px;
   }
 
-  .total-value {
-    height: auto;
+  .valor-total {
     min-height: 140px;
   }
 }
 
 @media print {
-  @page {
-    margin: 16mm;
-  }
+  @page { margin: 16mm; }
 
   body {
     min-height: 0;
@@ -198,65 +106,65 @@
     font-size: 12pt;
   }
 
-  .page-frame {
+  .quadro-pagina {
     min-height: 0;
   }
 
-  .brand-bar,
-  .filter-form,
-  .home-button,
-  .export-button {
+  .barra-marca,
+  .formulario-filtro,
+  .botao-inicio,
+  .botao-exportar {
     display: none !important;
   }
 
-  .content-area {
+  .area-conteudo {
     display: block;
     min-height: 0;
     padding: 0;
   }
 
-  .content-area::after {
+  .area-conteudo::after {
     display: none;
   }
 
-  .report-column {
+  .coluna-relatorio {
     overflow: visible;
     zoom: 1;
   }
 
-  .data-table {
+  .tabela-dados {
     width: 100%;
     min-width: 0;
   }
 
-  .data-table th,
-  .data-table td {
+  .tabela-dados th,
+  .tabela-dados td {
     height: auto;
     padding: 8px;
     border-color: #444;
   }
 
-  .data-table th {
+  .tabela-dados th {
     background: #eee;
     color: #111;
     font-family: Georgia, serif;
   }
 
-  .data-table td input {
+  .tabela-dados td input {
     height: auto;
     padding: 0;
     font: inherit;
   }
 
-  .page-frame .data-table,
-  .page-frame .data-table tbody tr:nth-child(odd) td,
-  .page-frame .data-table tbody tr:nth-child(even) td,
-  .page-frame .total-value {
+  .quadro-pagina .tabela-dados,
+  .quadro-pagina .tabela-dados tbody tr:nth-child(odd) td,
+  .quadro-pagina .tabela-dados tbody tr:nth-child(even) td,
+  .quadro-pagina .valor-total {
     background: #fff;
     color: #111;
   }
 
-  .page-frame .total-value {
+  .quadro-pagina .valor-total {
     min-height: 0;
     margin-top: 16px;
     padding: 12px;
@@ -264,76 +172,70 @@
     font-size: 14pt;
   }
 
-  .page-frame .total-value span {
+  .quadro-pagina .valor-total span {
     border-color: #444;
   }
 }
 
 @media (min-width: 1000px) and (max-height: 1400px) {
-  .content-area {
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
-    gap: 24px;
-    padding: 16px var(--safe-gutter) 80px;
-  }
-
-  .filter-form {
+  .formulario-filtro {
     min-height: 0;
     padding: 16px;
   }
 
-  .filter-form h1 {
+  .formulario-filtro h1 {
     margin-bottom: 14px;
     font-size: 34px;
   }
 
-  .form-row {
+  .linha-formulario {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 10px;
     margin-bottom: 12px;
   }
 
-  .form-row label {
+  .linha-formulario label {
     padding: 8px;
     font-size: 22px;
   }
 
-  .form-row input,
-  .form-row select {
+  .linha-formulario input,
+  .linha-formulario select {
     height: 50px;
     font-size: 20px;
   }
 
-  .filter-actions {
+  .acoes-filtro {
     gap: 10px;
   }
 
-  .data-table {
+  .tabela-dados {
     min-width: 0;
   }
 
-  .data-table th,
-  .data-table td,
-  .data-table td input {
+  .tabela-dados th,
+  .tabela-dados td,
+  .tabela-dados td input {
     height: 64px;
   }
 
-  .data-table th {
+  .tabela-dados th {
     font-size: 22px;
   }
 
-  .data-table td input {
+  .tabela-dados td input {
     padding: 0 6px;
     font-size: 18px;
   }
 
-  .total-value {
+  .valor-total {
     min-height: 0;
     margin-top: 12px;
     padding: 10px 14px;
     font-size: 22px;
   }
 
-  .total-value span {
+  .valor-total span {
     width: 100%;
   }
 }

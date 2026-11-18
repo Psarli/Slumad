@@ -1,24 +1,11 @@
-.options-frame {
+.quadro-opcoes {
   position: relative;
   width: 100%;
   min-height: 100vh;
   background: var(--screen-background);
 }
 
-.options-frame::after {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: clamp(280px, 70vh, 780px);
-  background: var(--deep-acai);
-  content: "";
-  clip-path: inset(50% 0 0);
-  mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
-}
-
-.options-list {
+.lista-opcoes {
   position: relative;
   z-index: 2;
   display: flex;
@@ -30,48 +17,17 @@
   padding: 40px var(--safe-gutter);
 }
 
-.option-link {
+.link-opcao {
   display: grid;
   width: min(900px, 100%);
-  min-width: 0;
-  zoom: 0.91;
-  place-items: center;
   padding: 35px 90px;
-  border: 2px solid #fff;
-  border-radius: 4px;
-  background: var(--acai);
-  color: #fff;
-  font-family: "Julius Sans One", sans-serif;
-  font-size: 50px;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-  text-align: center;
-  text-decoration: none;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 18%);
-  transition: 160ms ease;
-}
-
-.option-link:hover,
-.option-link:focus-visible {
-  background: linear-gradient(
-    to top,
-    var(--gold) 0%,
-    var(--acai) 12%,
-    #260044 100%
-  );
-  border-color: var(--gold);
-  box-shadow: inset 0 -8px 0 var(--gold), 0 3px 8px rgb(0 0 0 / 18%);
-  transform: translateY(-2px);
+  place-items: center;
 }
 
 @media (max-width: 720px) {
-  .options-list {
+  .lista-opcoes {
     min-height: calc(100vh - 140px);
     gap: 24px;
     padding: 28px var(--safe-gutter) 112px;
-  }
-
-  .option-link {
-    padding: 24px;
   }
 }

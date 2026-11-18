@@ -1,73 +1,98 @@
 # Slumad — Sistema de Gerenciamento de Açaí
 
-O Slumad é uma aplicação web desenvolvida para auxiliar no gerenciamento de uma loja de açaí, permitindo cadastrar produtos, registrar vendas, controlar quantidades disponíveis e consultar relatórios.
+O Slumad é uma aplicação web para o gerenciamento de uma loja de açaí. O sistema permite cadastrar produtos, acompanhar quantidades disponíveis, registrar vendas e consultar o faturamento por produto e período.
 
 Projeto desenvolvido em equipe por estudantes do curso de Sistemas de Informação.
 
 ## Tecnologias utilizadas
 
-- Java
+- Java 21
 - Spring Boot
+- Spring MVC
 - Spring Data JPA
 - Thymeleaf
 - MySQL
 - HTML e CSS
-- Maven
+- Maven Wrapper
+- GitHub Copilot
+  - Uso para criação de Export PDF, Checagem de erros
 
 ## Funcionalidades
 
 ### Cadastro de produtos
-- Cadastro de produtos com nome, quantidade e preço.
-- Consulta dos produtos cadastrados.
-- Atualização e exclusão de produtos.
+- Cadastro de produtos com nome, quantidade disponível, estoque e preço atual.
+- Consulta, atualização e exclusão de produtos.
 
 ### Registro de vendas
-- Seleção de produtos cadastrados no banco.
-- Consulta do preço unitário.
-- Registro de vendas.
-- Atualização automática da quantidade disponível após a venda.
+- Seleção de um produto cadastrado e consulta do preço unitário.
+- Validação da quantidade solicitada e do estoque disponível.
+- Registro da venda com quantidade, preço unitário e data.
+- Atualização da quantidade disponível após a venda.
 
 ### Relatórios
-- Consulta das vendas realizadas.
-- Filtros por produto e período.
-- Visualização dos valores das vendas.
-- Cálculo do faturamento registrado.
+- Consulta das vendas e filtragem por produto e período.
+- Exibição do valor de cada venda e do total correspondente aos filtros.
+- Exportação do relatório para PDF pela opção de impressão do navegador. Na janela aberta, escolha “Salvar como PDF”.
+
+### API de produtos
+- Consulta dos produtos cadastrados.
+- Cadastro, atualização e exclusão de produtos pelos endpoints REST em `/api/produtos`.
 
 ## Estrutura do projeto
 
 ```text
 loja/
 ├── src/main/java/com/slumad/loja/
-│   ├── controller/
-│   ├── model/
-│   ├── repository/
-│   ├── service/
+│   ├── controller/       # Páginas, relatórios e API
+│   ├── model/            # Produtos e vendas
+│   ├── repository/       # Acesso aos dados com JPA
+│   ├── service/          # Regras de negócio das vendas
 │   └── LojaApplication.java
 ├── src/main/resources/
 │   ├── static/
-│   │   ├── css/
-│   │   ├── html/
-│   │   └── imagens/
-│   ├── templates/
+│   │   ├── css/          # Estilos das páginas
+│   │   ├── html/         # Páginas HTML e views Thymeleaf
+│   │   ├── imagens/
+│   │   └── js/
 │   └── application.properties
+├── src/test/java/        # Testes automatizados
 ├── pom.xml
+├── mvnw
 └── README.md
 ```
 
 ## Requisitos
 
-- Java JDK 21 ou compatível.
-- Maven.
+- Java JDK 21.
 - MySQL Server.
 - MySQL Workbench (opcional).
 - VS Code ou outra IDE Java.
 
 ## Configuração do banco de dados
 
-1. Inicie o serviço MySQL.
-2. Conecte-se ao servidor local pelo MySQL Workbench.
-3. Execute o script de criação do banco `slumad_acai`.
-4. Confirme a criação das tabelas `produto`, `venda` e `caixa`.
+Inicie o MySQL e crie o banco e as tabelas usados pela aplicação. O projeto não cria as tabelas automaticamente (`spring.jpa.hibernate.ddl-auto=none`).
+
+```sql
+CREATE DATABASE slumad_acai;
+USE slumad_acai;
+
+CREATE TABLE produto (
+    id_produto INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    quantidade INT NOT NULL,
+    estoque DECIMAL(10, 2) NOT NULL,
+    preco_atual DECIMAL(10, 2) NOT NULL
+);
+
+CREATE TABLE venda (
+    id_venda INT AUTO_INCREMENT PRIMARY KEY,
+    id_produto INT NOT NULL,
+    data_venda DATETIME NOT NULL,
+    quantidade INT NOT NULL,
+    valor_unitario DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (id_produto) REFERENCES produto(id_produto)
+);
+```
 
 Configurações utilizadas em `application.properties`:
 
@@ -76,31 +101,45 @@ spring.datasource.url=jdbc:mysql://localhost:3306/slumad_acai
 spring.datasource.username=root
 spring.datasource.password=${DB_PASSWORD}
 server.port=8081
+spring.jpa.hibernate.ddl-auto=none
+spring.thymeleaf.prefix=classpath:/static/html/
 ```
 
-Cada desenvolvedor deve utilizar sua própria senha do MySQL, configurada na variável de ambiente `DB_PASSWORD`.
+Cada desenvolvedor deve configurar suas credenciais locais. A senha é lida da variável de ambiente `DB_PASSWORD`.
 
-**Não publique senhas pessoais no GitHub.**
 
 ## Como executar
 
-Abra um terminal PowerShell na pasta principal do repositório.
-
-### 1. Entrar no projeto
+### Windows (PowerShell)
 
 ```powershell
 cd loja
-```
-
-### 2. Configurar a senha do MySQL
-
-```powershell
 $env:DB_PASSWORD = Read-Host "Digite a senha do MySQL"
+.\mvnw.cmd spring-boot:run
 ```
 
-A variável ficará disponível durante a sessão atual do terminal.
+### Linux ou macOS
 
-### 3. Iniciar a aplicação
+```bash
+cd loja
+read -s -p "Digite a senha do MySQL: " DB_PASSWORD
+export DB_PASSWORD
+printf '\n'
+bash ./mvnw spring-boot:run
+```
 
-```powershell
-mvn
+Quando a aplicação iniciar, abra [http://localhost:8081/](http://localhost:8081/).
+
+## Páginas e endpoints
+
+- `/` — página inicial.
+- `/cadastro` — cadastro e gerenciamento de produtos.
+- `/vendas` — registro de vendas.
+- `/relatorios` — relatório com filtros por produto e período.
+- `/api/produtos` — API REST para consulta e gerenciamento de produtos.
+
+Para executar os testes, configure o MySQL e `DB_PASSWORD` e rode:
+
+```bash
+bash ./mvnw test
+```

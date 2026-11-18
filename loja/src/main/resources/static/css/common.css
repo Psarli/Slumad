@@ -33,7 +33,51 @@ body {
   line-height: 1.15;
 }
 
-.brand-bar {
+.quadro-pagina {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.area-conteudo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: calc(100vh - 180px);
+  padding: 60px var(--safe-gutter) 200px;
+}
+
+.area-conteudo::after {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: clamp(280px, 70vh, 780px);
+  background: var(--deep-acai);
+  content: "";
+  clip-path: inset(50% 0 0);
+  mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
+  pointer-events: none;
+}
+
+.area-destaque::after,
+.quadro-opcoes::after {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: clamp(280px, 70vh, 780px);
+  background: var(--deep-acai);
+  content: "";
+  clip-path: inset(50% 0 0);
+  mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
+}
+
+.barra-marca {
   position: relative;
   z-index: 3;
   display: flex;
@@ -47,7 +91,7 @@ body {
   box-shadow: inset 0 -12px 0 var(--gold);
 }
 
-.brand-home {
+.marca-inicial {
   display: flex;
   align-items: center;
   gap: 28px;
@@ -55,24 +99,23 @@ body {
   text-decoration: none;
 }
 
-.brand-shield {
+.emblema-marca {
   box-sizing: content-box;
   width: 110px;
   height: 155px;
   padding-top: 5%;
   padding-bottom: 5%;
   object-fit: contain;
-  opacity: 1;
 }
 
-.brand-name {
+.nome-marca {
   margin: 0;
   font: 400 var(--brand-size)/1 "Julius Sans One", sans-serif;
   text-transform: uppercase;
   text-shadow: 0 2px 12px rgb(255 255 255 / 28%);
 }
 
-.top-navigation {
+.navegacao-principal {
   position: relative;
   display: flex;
   flex: 1 1 540px;
@@ -80,7 +123,7 @@ body {
   gap: clamp(12px, 2vw, 32px);
 }
 
-.top-navigation-links {
+.links-navegacao-principal {
   display: flex;
   flex: 1 1 auto;
   flex-wrap: nowrap;
@@ -89,7 +132,7 @@ body {
   gap: clamp(12px, 2vw, 32px);
 }
 
-.top-navigation-links a {
+.links-navegacao-principal a {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -106,20 +149,20 @@ body {
   zoom: 0.7;
 }
 
-.nav-toggle {
+.alternar-navegacao {
   display: none;
 }
 
 @media (max-width: 1320px) {
-  .brand-bar {
+  .barra-marca {
     flex-wrap: nowrap;
   }
 
-  .top-navigation {
+  .navegacao-principal {
     flex: 0 0 auto;
   }
 
-  .nav-toggle {
+  .alternar-navegacao {
     display: grid;
     width: 64px;
     height: 64px;
@@ -130,9 +173,9 @@ body {
     cursor: pointer;
   }
 
-  .nav-toggle-icon,
-  .nav-toggle-icon::before,
-  .nav-toggle-icon::after {
+  .icone-alternar-navegacao,
+  .icone-alternar-navegacao::before,
+  .icone-alternar-navegacao::after {
     display: block;
     width: 32px;
     height: 3px;
@@ -140,20 +183,20 @@ body {
     content: "";
   }
 
-  .nav-toggle-icon {
+  .icone-alternar-navegacao {
     position: relative;
   }
 
-  .nav-toggle-icon::before,
-  .nav-toggle-icon::after {
+  .icone-alternar-navegacao::before,
+  .icone-alternar-navegacao::after {
     position: absolute;
     left: 0;
   }
 
-  .nav-toggle-icon::before { top: -10px; }
-  .nav-toggle-icon::after { top: 10px; }
+  .icone-alternar-navegacao::before { top: -10px; }
+  .icone-alternar-navegacao::after { top: 10px; }
 
-  .top-navigation-links {
+  .links-navegacao-principal {
     position: absolute;
     z-index: 20;
     top: calc(100% + 12px);
@@ -166,14 +209,14 @@ body {
     box-shadow: 0 8px 20px rgb(0 0 0 / 28%);
   }
 
-  .top-navigation-links.is-open {
+  .links-navegacao-principal.aberto {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
   }
 
-  .top-navigation-links a {
+  .links-navegacao-principal a {
     min-height: 100px;
     padding: 16px 24px;
     font-size: 40px;
@@ -185,71 +228,87 @@ body {
     --brand-size: 44px;
   }
 
-  .brand-bar {
+  .barra-marca {
     justify-content: center;
     min-height: 140px;
     padding: 12px var(--safe-gutter);
   }
 
-  .brand-home {
+  .marca-inicial {
     gap: 12px;
   }
 
-  .brand-shield {
+  .emblema-marca {
     width: 72px;
     height: 96px;
   }
 
-  .brand-name {
-    font-size: var(--brand-size);
-  }
-
 }
 
-.top-navigation-links a:hover,
-.top-navigation-links a:focus-visible {
+.link-acesso,
+.link-opcao {
+  min-width: 0;
+  zoom: 0.91;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background: var(--acai);
+  color: #fff;
+  font: 50px/1.1 "Julius Sans One", sans-serif;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 18%);
+  transition: 160ms ease;
+}
+
+.link-acesso:hover,
+.link-acesso:focus-visible,
+.link-opcao:hover,
+.link-opcao:focus-visible {
   background: linear-gradient(
     to top,
     var(--gold) 0%,
     var(--acai) 12%,
     #260044 100%
   );
-  box-shadow: inset 0 -8px 0 var(--gold);
+  border-color: var(--gold);
+  box-shadow: inset 0 -8px 0 var(--gold), 0 3px 8px rgb(0 0 0 / 18%);
+  transform: translateY(-2px);
 }
 
-.nav-toggle:focus-visible,
-.top-navigation-links a:focus-visible {
+.alternar-navegacao:focus-visible,
+.links-navegacao-principal a:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
 @media (max-width: 480px) {
-  .brand-bar {
+  .barra-marca {
     min-height: 100px;
     padding: 8px var(--safe-gutter);
   }
 
-  .brand-home {
+  .marca-inicial {
     gap: 8px;
   }
 
-  .brand-shield {
+  .emblema-marca {
     width: 48px;
     height: 72px;
   }
 
-  .brand-name {
+  .nome-marca {
     font-size: 32px;
   }
 
-  .nav-toggle {
+  .alternar-navegacao {
     width: 52px;
     height: 52px;
   }
 }
 
-.secondary-button,
-.primary-button {
+.botao-secundario,
+.botao-primario {
   display: grid;
   min-height: 140px;
   height: auto;
@@ -268,60 +327,58 @@ body {
   transition: 160ms ease;
 }
 
-.primary-button {
+.botao-primario {
   border-width: 2px;
   background: var(--acai);
   color: #fff;
   font-family: "Julius Sans One", sans-serif;
 }
 
-.secondary-button { border-color: var(--gold); }
-
-.primary-button:hover,
-.primary-button:focus-visible,
-.secondary-button:hover,
-.secondary-button:focus-visible {
+.botao-primario:hover,
+.botao-primario:focus-visible,
+.botao-secundario:hover,
+.botao-secundario:focus-visible {
   border-color: var(--gold);
 }
 
-.primary-button:hover,
-.primary-button:focus-visible {
+.botao-primario:hover,
+.botao-primario:focus-visible {
   background: var(--purple-surface-light);
   color: #111;
 }
 
-.secondary-button:hover,
-.secondary-button:focus-visible {
+.botao-secundario:hover,
+.botao-secundario:focus-visible {
   background: var(--acai);
   color: #fff;
 }
 
-button.primary-button,
-button.secondary-button,
-button.sell-button,
-.nav-toggle,
-.home-button,
-.filter-form .full-button {
+button.botao-primario,
+button.botao-secundario,
+button.botao-vender,
+.alternar-navegacao,
+.botao-inicio,
+.formulario-filtro .botao-largura-total {
   border-color: #fff;
 }
 
-button.primary-button:hover,
-button.primary-button:focus-visible,
-button.secondary-button:hover,
-button.secondary-button:focus-visible,
-button.sell-button:hover,
-button.sell-button:focus-visible,
-.nav-toggle:hover,
-.nav-toggle:focus-visible,
-.home-button:hover,
-.home-button:focus-visible,
-.filter-form .full-button:hover,
-.filter-form .full-button:focus-visible {
+button.botao-primario:hover,
+button.botao-primario:focus-visible,
+button.botao-secundario:hover,
+button.botao-secundario:focus-visible,
+button.botao-vender:hover,
+button.botao-vender:focus-visible,
+.alternar-navegacao:hover,
+.alternar-navegacao:focus-visible,
+.botao-inicio:hover,
+.botao-inicio:focus-visible,
+.formulario-filtro .botao-largura-total:hover,
+.formulario-filtro .botao-largura-total:focus-visible {
   border-color: var(--gold);
   box-shadow: inset 0 -8px 0 var(--gold);
 }
 
-.home-button {
+.botao-inicio {
   position: fixed;
   z-index: 10;
   bottom: 5vh;
@@ -330,104 +387,153 @@ button.sell-button:focus-visible,
 }
 
 @media (max-width: 720px) {
-  .home-button {
+  .botao-inicio {
     min-height: 100px;
     padding: 16px 24px;
     font-size: 40px;
   }
+
+  .link-acesso,
+  .link-opcao {
+    padding: 24px;
+  }
 }
 
-.content-area > .product-form,
-.content-area > .filter-form,
-.content-area > .table-column,
-.content-area > .report-column,
-.sale-form,
-.options-list,
-.hero-content,
-.home-button {
+.area-conteudo > .formulario-produto,
+.area-conteudo > .formulario-filtro,
+.area-conteudo > .coluna-tabela,
+.area-conteudo > .coluna-relatorio,
+.formulario-venda,
+.lista-opcoes,
+.conteudo-destaque,
+.botao-inicio {
   zoom: 0.8;
 }
 
-.menu-link,
-.option-link {
+.formulario-produto .botao-primario,
+.formulario-produto .botao-secundario,
+.coluna-tabela .botao-secundario,
+.formulario-filtro .botao-primario,
+.formulario-filtro .botao-secundario,
+.formulario-venda .botao-vender,
+.botao-inicio {
   zoom: 0.7;
 }
 
-.product-form .primary-button,
-.product-form .secondary-button,
-.table-column .secondary-button,
-.filter-form .primary-button,
-.filter-form .secondary-button,
-.sale-form .sell-button,
-.home-button {
-  zoom: 0.7;
+.coluna-tabela,
+.coluna-relatorio {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
 }
 
-.page-frame .data-table {
+.linha-formulario label {
+  padding: 20px;
+  background: var(--field);
+  font-size: 50px;
+  line-height: 1.1;
+}
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+}
+
+.tabela-dados th,
+.tabela-dados td {
+  height: 180px;
+  border: 1px solid #333;
+}
+
+.tabela-dados th {
+  font: 50px/1.1 Georgia, serif;
+}
+
+.tabela-dados td {
+  padding: 0;
+}
+
+.tabela-dados td input {
+  width: 100%;
+  height: 180px;
+  padding: 0 30px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 40px/1.1 Georgia, serif;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.quadro-pagina .tabela-dados {
   background: var(--purple-surface-light);
 }
 
-.page-frame .data-table th,
-.page-frame .data-table td {
+.quadro-pagina .tabela-dados th,
+.quadro-pagina .tabela-dados td {
   border-color: #fff;
 }
 
-.page-frame .data-table th {
+.quadro-pagina .tabela-dados th {
   background: var(--acai);
   color: #fff;
   font-family: "Julius Sans One", sans-serif;
 }
 
-.page-frame .data-table tbody tr:nth-child(odd) td {
+.quadro-pagina .tabela-dados tbody tr:nth-child(odd) td {
   background: var(--purple-surface-light);
   color: #111;
 }
 
-.page-frame .data-table tbody tr:nth-child(even) td {
+.quadro-pagina .tabela-dados tbody tr:nth-child(even) td {
   background: var(--purple-surface);
   color: #111;
 }
 
-.page-frame .data-table td a,
-.page-frame .data-table td input {
+.quadro-pagina .tabela-dados td a,
+.quadro-pagina .tabela-dados td input {
   color: #111;
 }
 
-.page-frame .total-value {
+.quadro-pagina .valor-total {
   border-color: #fff;
   background: var(--purple-surface-light);
   color: #111;
 }
 
-.page-frame .total-value span {
+.quadro-pagina .valor-total span {
   border-color: #fff;
 }
 
-.page-frame .product-form,
-.page-frame .filter-form,
-.sales-frame .sale-card {
+.quadro-pagina .formulario-produto,
+.quadro-pagina .formulario-filtro,
+.quadro-vendas .cartao-venda {
   border-color: #fff;
   background: var(--purple-surface-light);
 }
 
-.page-frame .form-row label,
-.sales-frame .form-row label {
+.quadro-pagina .linha-formulario label,
+.quadro-vendas .linha-formulario label {
   border: 1px solid #fff;
   background: var(--purple-surface-dark);
   color: #fff;
   font-family: "Julius Sans One", sans-serif;
 }
 
-.page-frame .form-row input,
-.page-frame .form-row select,
-.sales-frame .form-row input {
+.quadro-pagina .linha-formulario input,
+.quadro-pagina .linha-formulario select,
+.quadro-vendas .linha-formulario input {
   border: 1px solid #fff;
   background: var(--purple-surface-light);
   color: #111;
 }
 
-.page-frame .form-row select,
-.sales-frame .product-picker {
+.quadro-pagina .linha-formulario select,
+.quadro-vendas .seletor-produto {
   border: 1px solid #fff;
   border-radius: 4px;
   background-color: var(--purple-surface-light);
@@ -436,21 +542,41 @@ button.sell-button:focus-visible,
   color-scheme: light;
 }
 
-.page-frame .form-row select option,
-.sales-frame .product-picker option {
+.quadro-pagina .linha-formulario select option,
+.quadro-vendas .seletor-produto option {
   background-color: var(--purple-surface-light);
   color: #111;
   font-family: inherit;
 }
 
-.page-frame .form-row select:focus-visible,
-.sales-frame .product-picker:focus-visible {
+.quadro-pagina .linha-formulario select:focus-visible,
+.quadro-vendas .seletor-produto:focus-visible {
   outline: 2px solid var(--acai);
   outline-offset: 2px;
 }
 
+@media (max-width: 1600px) {
+  .area-conteudo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .area-conteudo {
+    gap: 40px;
+    padding: 40px var(--safe-gutter) 200px;
+  }
+}
+
 @media (min-width: 1000px) and (max-height: 1400px) {
-  .home-button {
+  .area-conteudo {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px var(--safe-gutter) 80px;
+  }
+
+  .botao-inicio {
     bottom: 12px;
     width: min(260px, 30vw);
     min-height: 0;
@@ -460,8 +586,8 @@ button.sell-button:focus-visible,
 }
 
 @media (max-width: 1100px) and (max-height: 1400px) {
-  .page-frame .content-area::after,
-  .sales-frame .sales-area::after {
+  .quadro-pagina .area-conteudo::after,
+  .quadro-vendas .area-vendas::after {
     position: fixed;
     height: clamp(180px, 28vh, 360px);
   }

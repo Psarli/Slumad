@@ -1,4 +1,4 @@
-document.querySelectorAll(".nav-toggle").forEach((toggle) => {
+document.querySelectorAll(".alternar-navegacao").forEach((toggle) => {
   const menu = document.getElementById(toggle.getAttribute("aria-controls"));
 
   if (!menu) {
@@ -8,14 +8,14 @@ document.querySelectorAll(".nav-toggle").forEach((toggle) => {
   const closeMenu = () => {
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Abrir navegação");
-    menu.classList.remove("is-open");
+    menu.classList.remove("aberto");
   };
 
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!isOpen));
     toggle.setAttribute("aria-label", isOpen ? "Abrir navegação" : "Fechar navegação");
-    menu.classList.toggle("is-open", !isOpen);
+    menu.classList.toggle("aberto", !isOpen);
   });
 
   menu.addEventListener("click", (event) => {

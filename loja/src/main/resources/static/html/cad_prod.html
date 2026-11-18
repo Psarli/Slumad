@@ -11,44 +11,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../css/common.css?v=34" th:href="@{/css/common.css(v=34)}">
-  <link rel="stylesheet" href="../css/cad_prod.css?v=9" th:href="@{/css/cad_prod.css(v=9)}">
-  <script src="../js/navbar.js" th:src="@{/js/navbar.js}" defer></script>
+  <link rel="stylesheet" href="../css/common.css?v=37" th:href="@{/css/common.css(v=37)}">
+  <link rel="stylesheet" href="../css/cad_prod.css?v=12" th:href="@{/css/cad_prod.css(v=12)}">
+  <script src="../js/navbar.js?v=2" th:src="@{/js/navbar.js(v=2)}" defer></script>
 </head>
 
 <body>
-  <main class="page-frame">
+  <main class="quadro-pagina">
 
-    <header class="brand-bar">
-      <a class="brand-home"
+    <header class="barra-marca">
+      <a class="marca-inicial"
         href="/html/landing.html"
          th:href="@{/html/landing.html}"
          aria-label="Slumad - início">
 
-        <img class="brand-shield"
+        <img class="emblema-marca"
              src="../imagens/logo.png"
              th:src="@{/imagens/logo.png}"
              alt="Logo Slumad Açaí">
 
-        <span class="brand-name">Slumad</span>
+        <span class="nome-marca">Slumad</span>
       </a>
 
-      <nav class="top-navigation" aria-label="Navegação principal">
-        <button class="nav-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">
-          <span class="nav-toggle-icon" aria-hidden="true"></span>
+      <nav class="navegacao-principal" aria-label="Navegação principal">
+        <button class="alternar-navegacao" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="icone-alternar-navegacao" aria-hidden="true"></span>
         </button>
-        <div class="top-navigation-links" id="primary-navigation">
+        <div class="links-navegacao-principal" id="primary-navigation">
           <a href="/html/reg_venda.html" th:href="@{/html/reg_venda.html}">Registrar Venda</a>
           <a href="/html/relatorio.html" th:href="@{/html/relatorio.html}">Relatórios</a>
         </div>
       </nav>
     </header>
 
-    <section class="content-area" aria-label="Cadastro de produtos">
+    <section class="area-conteudo" aria-label="Cadastro de produtos">
 
       <!-- Formulário principal -->
       <form id="form-produto"
-            class="product-form"
+            class="formulario-produto"
             th:action="@{/cadastro/salvar}"
             method="post">
 
@@ -58,7 +58,7 @@
 
         <h1>Informe os dados do produto</h1>
 
-        <div class="form-row">
+        <div class="linha-formulario">
           <label for="nome">Nome</label>
 
           <input id="nome"
@@ -70,7 +70,7 @@
                  th:value="${selecionado != null ? selecionado.nome : ''}">
         </div>
 
-        <div class="form-row">
+        <div class="linha-formulario">
           <label for="estoque">Estoque (Ex.: Qtd. de Litros)</label>
 
           <input id="estoque"
@@ -82,7 +82,7 @@
                  th:value="${selecionado != null ? selecionado.estoque : ''}">
         </div>
 
-        <div class="form-row">
+        <div class="linha-formulario">
           <label for="quantidade">Quantidade (Ex.: Qtd. de Caixas)</label>
 
           <input id="quantidade"
@@ -94,7 +94,7 @@
                  th:value="${selecionado != null ? selecionado.quantidade : ''}">
         </div>
 
-        <div class="form-row">
+        <div class="linha-formulario">
           <label for="preco">Preço Real</label>
 
           <input id="preco"
@@ -106,14 +106,14 @@
                  th:value="${selecionado != null ? selecionado.precoAtual : ''}">
         </div>
 
-        <div class="form-actions">
+        <div class="acoes-formulario">
 
-          <button class="secondary-button"
+          <button class="botao-secundario"
                   type="reset">
             Limpar
           </button>
 
-          <button class="secondary-button"
+          <button class="botao-secundario"
                   type="submit">
             Salvar
           </button>
@@ -123,9 +123,9 @@
       </form>
 
       <!-- Tabela de produtos -->
-      <div class="table-column">
+      <div class="coluna-tabela">
 
-        <table class="data-table">
+        <table class="tabela-dados">
           <thead>
             <tr>
               <th>ID</th>
@@ -170,9 +170,9 @@
         </table>
 
         <!-- Botões de atualização e exclusão -->
-        <div class="table-actions">
+        <div class="acoes-tabela">
 
-          <button class="secondary-button"
+          <button class="botao-secundario"
                   type="submit"
                   form="form-produto"
                   th:formaction="@{/cadastro/atualizar}"
@@ -180,7 +180,7 @@
             Atualizar
           </button>
 
-          <button class="secondary-button"
+          <button class="botao-secundario"
                   type="submit"
                   form="form-excluir"
                   th:disabled="${selecionado == null}">
@@ -205,7 +205,7 @@
     </section>
 
   </main>
-  <a class="secondary-button home-button"
+  <a class="botao-secundario botao-inicio"
      href="/html/landing.html"
      th:href="@{/html/landing.html}">
     Pagina Principal

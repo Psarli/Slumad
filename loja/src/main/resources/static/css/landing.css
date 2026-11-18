@@ -1,4 +1,4 @@
-.landing-frame {
+.quadro-inicial {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -6,22 +6,22 @@
   min-height: 100vh;
 }
 
-.brand-bar {
+.barra-marca {
   z-index: 5;
   display: grid;
   flex: 0 0 180px;
   place-items: center;
 }
 
-.brand-home {
+.marca-inicial {
   gap: 22px;
 }
 
-.brand-name {
+.nome-marca {
   font: 400 76px/1 "Julius Sans One", sans-serif;
 }
 
-.brand-flavor {
+.sabor-marca {
   margin-top: -10px;
   color: var(--gold);
   font: 92px/1 "Allura", cursive;
@@ -29,7 +29,7 @@
   text-shadow: 0 2px 7px rgb(0 0 0 / 48%);
 }
 
-.hero-area {
+.area-destaque {
   position: relative;
   flex: 1 0 auto;
   min-height: calc(100vh - 180px);
@@ -37,20 +37,12 @@
   background: var(--screen-background);
 }
 
-.hero-area::after {
-  position: absolute;
+.area-destaque::after {
   z-index: 1;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: clamp(280px, 70vh, 780px);
-  background: var(--deep-acai);
-  content: "";
-  clip-path: inset(50% 0 0);
-  mask: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 99%, #000 100%);
+  pointer-events: none;
 }
 
-.hero-content {
+.conteudo-destaque {
   position: absolute;
   z-index: 4;
   top: 64px;
@@ -62,78 +54,51 @@
   transform: translateX(-50%);
 }
 
-.center-logo {
+.logo-central {
   width: 360px;
   max-width: 84vw;
   max-height: 54vh;
   height: auto;
   object-fit: contain;
-  opacity: 1;
 }
 
-.menu-link {
+.link-acesso {
   width: min(650px, 100%);
   margin-top: 40px;
   padding: 35px 70px;
-  zoom: 0.91;
-  border: 2px solid var(--gold);
-  border-radius: 4px;
-  background: var(--acai);
-  color: #fff;
-  font-family: "Julius Sans One", sans-serif;
-  font-size: 50px;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-  text-align: center;
-  text-decoration: none;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 18%);
-  transition: 160ms ease;
-}
-
-.menu-link:hover,
-.menu-link:focus-visible {
-  background: linear-gradient(
-    to top,
-    var(--gold) 0%,
-    var(--acai) 12%,
-    #260044 100%
-  );
   border-color: var(--gold);
-  box-shadow: inset 0 -8px 0 var(--gold), 0 3px 8px rgb(0 0 0 / 18%);
-  transform: translateY(-2px);
 }
 
 @media (max-width: 720px) {
-  .landing-frame .brand-bar {
+  .quadro-inicial .barra-marca {
     flex-basis: 120px;
     min-height: 120px;
   }
 
-  .landing-frame .brand-name {
+  .quadro-inicial .nome-marca {
     font-size: 42px;
   }
 
-  .brand-flavor {
+  .sabor-marca {
     margin-top: -6px;
     font-size: 56px;
   }
 
-  .hero-area {
+  .area-destaque {
     min-height: calc(100vh - 120px);
   }
 
-  .hero-content {
+  .conteudo-destaque {
     top: max(5vh, 24px);
   }
 
-  .center-logo {
+  .logo-central {
     max-width: 74.4vw;
     max-height: 50.4vh;
   }
 
-  .menu-link {
+  .link-acesso {
     width: min(550px, 100%);
     margin-top: 24px;
-    padding: 24px;
   }
 }

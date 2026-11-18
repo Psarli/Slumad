@@ -13,50 +13,50 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../css/common.css?v=34" th:href="@{/css/common.css(v=34)}">
-  <link rel="stylesheet" href="../css/reg_venda.css?v=18" th:href="@{/css/reg_venda.css(v=18)}">
-  <script src="../js/navbar.js" th:src="@{/js/navbar.js}" defer></script>
+  <link rel="stylesheet" href="../css/common.css?v=37" th:href="@{/css/common.css(v=37)}">
+  <link rel="stylesheet" href="../css/reg_venda.css?v=21" th:href="@{/css/reg_venda.css(v=21)}">
+  <script src="../js/navbar.js?v=2" th:src="@{/js/navbar.js(v=2)}" defer></script>
 </head>
 
 <body>
-  <main class="sales-frame">
+  <main class="quadro-vendas">
 
-    <header class="brand-bar">
-      <a class="brand-home"
+    <header class="barra-marca">
+      <a class="marca-inicial"
         href="/html/landing.html"
          th:href="@{/html/landing.html}"
          aria-label="Slumad - início">
 
-        <img class="brand-shield"
+        <img class="emblema-marca"
              src="../imagens/logo.png"
              th:src="@{/imagens/logo.png}"
              alt="Logo Slumad Açaí">
 
-        <span class="brand-name">Slumad</span>
+        <span class="nome-marca">Slumad</span>
       </a>
 
-      <nav class="top-navigation" aria-label="Navegação principal">
-        <button class="nav-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">
-          <span class="nav-toggle-icon" aria-hidden="true"></span>
+      <nav class="navegacao-principal" aria-label="Navegação principal">
+        <button class="alternar-navegacao" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="icone-alternar-navegacao" aria-hidden="true"></span>
         </button>
-        <div class="top-navigation-links" id="primary-navigation">
+        <div class="links-navegacao-principal" id="primary-navigation">
           <a href="/html/relatorio.html" th:href="@{/html/relatorio.html}">Relatórios</a>
           <a href="/html/cad_prod.html" th:href="@{/html/cad_prod.html}">Cadastro de Produtos</a>
         </div>
       </nav>
     </header>
 
-    <section class="sales-area" aria-label="Registro de venda">
+    <section class="area-vendas" aria-label="Registro de venda">
 
       <!-- Formulário de venda -->
-      <form class="sale-form"
+      <form class="formulario-venda"
             th:action="@{/vendas/registrar}"
             method="post">
 
-        <label class="sr-only" for="produto">Produto</label>
+        <label class="apenas-leitor-tela" for="produto">Produto</label>
 
         <!-- Produtos cadastrados no MySQL -->
-        <select class="product-picker"
+        <select class="seletor-produto"
                 id="produto"
                 name="idProduto"
                 required>
@@ -72,11 +72,11 @@
         </select>
 
         <!-- Caixa principal de venda -->
-        <div class="sale-card">
+        <div class="cartao-venda">
 
           <h1>Informe produto a vender</h1>
 
-          <div class="form-row">
+          <div class="linha-formulario">
             <label for="quantidade">Quantidade</label>
 
             <input id="quantidade"
@@ -87,7 +87,7 @@
                    required>
           </div>
 
-          <div class="form-row">
+          <div class="linha-formulario">
             <label for="valor-unitario">Valor unitário</label>
 
             <input id="valor-unitario"
@@ -101,7 +101,7 @@
           </div>
 
           <!-- Registra a venda -->
-          <button class="sell-button" type="submit">
+          <button class="botao-vender" type="submit">
             Vender
           </button>
 
@@ -116,7 +116,7 @@
 
     </section>
   </main>
-  <a class="secondary-button home-button"
+  <a class="botao-secundario botao-inicio"
      href="/html/landing.html"
      th:href="@{/html/landing.html}">
     Pagina Principal

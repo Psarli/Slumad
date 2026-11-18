@@ -12,28 +12,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../css/common.css?v=34" th:href="@{/css/common.css(v=34)}">
-  <link rel="stylesheet" href="../css/relatorio.css?v=10" th:href="@{/css/relatorio.css(v=10)}">
-  <script src="../js/navbar.js" th:src="@{/js/navbar.js}" defer></script>
+  <link rel="stylesheet" href="../css/common.css?v=37" th:href="@{/css/common.css(v=37)}">
+  <link rel="stylesheet" href="../css/relatorio.css?v=13" th:href="@{/css/relatorio.css(v=13)}">
+  <script src="../js/navbar.js?v=2" th:src="@{/js/navbar.js(v=2)}" defer></script>
 </head>
 
 <body>
-  <main class="page-frame">
+  <main class="quadro-pagina">
 
-    <header class="brand-bar">
+    <header class="barra-marca">
 
-      <a class="brand-home" href="/html/landing.html" th:href="@{/html/landing.html}" aria-label="Slumad - início">
+      <a class="marca-inicial" href="/html/landing.html" th:href="@{/html/landing.html}" aria-label="Slumad - início">
 
-        <img class="brand-shield" src="../imagens/logo.png" th:src="@{/imagens/logo.png}" alt="Logo Slumad Açaí">
+        <img class="emblema-marca" src="../imagens/logo.png" th:src="@{/imagens/logo.png}" alt="Logo Slumad Açaí">
 
-        <span class="brand-name">Slumad</span>
+        <span class="nome-marca">Slumad</span>
       </a>
 
-      <nav class="top-navigation" aria-label="Navegação principal">
-        <button class="nav-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">
-          <span class="nav-toggle-icon" aria-hidden="true"></span>
+      <nav class="navegacao-principal" aria-label="Navegação principal">
+        <button class="alternar-navegacao" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="icone-alternar-navegacao" aria-hidden="true"></span>
         </button>
-        <div class="top-navigation-links" id="primary-navigation">
+        <div class="links-navegacao-principal" id="primary-navigation">
           <a href="/html/reg_venda.html" th:href="@{/html/reg_venda.html}">Registrar Venda</a>
           <a href="/html/cad_prod.html" th:href="@{/html/cad_prod.html}">Cadastro de Produtos</a>
         </div>
@@ -41,14 +41,14 @@
 
     </header>
 
-    <section class="content-area" aria-label="Relatórios">
+    <section class="area-conteudo" aria-label="Relatórios">
 
       <!-- Formulário de filtros -->
-      <form class="filter-form" th:action="@{/relatorios}" method="get">
+      <form class="formulario-filtro" th:action="@{/relatorios}" method="get">
 
         <h1>Informe os dados do Filtro</h1>
 
-        <div class="form-row">
+        <div class="linha-formulario">
           <label for="produto">Produto cadastrado</label>
 
           <select id="produto" name="idProduto">
@@ -62,32 +62,32 @@
           </select>
         </div>
 
-        <div class="form-row">
+        <div class="linha-formulario">
           <label for="data-inicio">Data início</label>
 
           <input id="data-inicio" name="dataInicio" type="date" th:value="${dataInicio}">
         </div>
 
-        <div class="form-row">
+        <div class="linha-formulario">
           <label for="data-final">Data final</label>
 
           <input id="data-final" name="dataFinal" type="date" th:value="${dataFinal}">
         </div>
 
-        <div class="filter-actions">
+        <div class="acoes-filtro">
 
 
-          <button class="secondary-button" type="submit" formmethod="get" th:formaction="@{/relatorios/limpar}"
+          <button class="botao-secundario" type="submit" formmethod="get" th:formaction="@{/relatorios/limpar}"
             formnovalidate>
             Limpar
           </button>
 
 
-          <button class="secondary-button" type="submit">
+          <button class="botao-secundario" type="submit">
             Filtrar
           </button>
 
-          <a class="secondary-button full-button" href="/html/relatorio.html" th:href="@{/html/relatorio.html}">
+          <a class="botao-secundario botao-largura-total" href="/html/relatorio.html" th:href="@{/html/relatorio.html}">
             Filtrar tudo
           </a>
 
@@ -96,9 +96,9 @@
       </form>
 
       <!-- Resultado das vendas -->
-      <div class="report-column">
+      <div class="coluna-relatorio">
 
-        <table class="data-table">
+        <table class="tabela-dados">
 
           <thead>
             <tr>
@@ -133,12 +133,12 @@
 
         </table>
 
-        <div class="total-value">
+        <div class="valor-total">
           Valor total Saída:
           <span th:text="${'R$ ' + total}">R$ 0,00</span>
         </div>
 
-        <button class="secondary-button export-button" type="button" onclick="window.print()">
+        <button class="botao-secundario botao-exportar" type="button" onclick="window.print()">
           Exportar PDF
         </button>
 
@@ -146,7 +146,7 @@
 
     </section>
   </main>
-  <a class="secondary-button home-button"
+  <a class="botao-secundario botao-inicio"
      href="/html/landing.html"
      th:href="@{/html/landing.html}">
     Pagina Principal
