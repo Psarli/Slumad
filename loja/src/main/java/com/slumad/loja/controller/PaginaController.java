@@ -4,6 +4,7 @@ package com.slumad.loja.controller;
 import com.slumad.loja.model.Produto;
 import com.slumad.loja.repository.ProdutoRepository;
 import com.slumad.loja.repository.VendaRepository;
+import com.slumad.loja.service.ProdutoService;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
@@ -16,13 +17,16 @@ public class PaginaController {
 
     private final ProdutoRepository produtoRepository;
     private final VendaRepository vendaRepository;
+    private final ProdutoService produtoService;
 
     public PaginaController(
             ProdutoRepository produtoRepository,
-            VendaRepository vendaRepository) {
+            VendaRepository vendaRepository,
+            ProdutoService produtoService) {
 
         this.produtoRepository = produtoRepository;
         this.vendaRepository = vendaRepository;
+        this.produtoService = produtoService;
     }
 
     @GetMapping("/")
@@ -52,8 +56,7 @@ public class PaginaController {
     @PostMapping("/cadastro/salvar")
     public String salvarProduto(@ModelAttribute Produto produto) {
 
-        produto.setIdProduto(null);
-        produtoRepository.save(produto);
+        produtoService.registrarProduto(produto);
 
         return "redirect:/cadastro";
     }

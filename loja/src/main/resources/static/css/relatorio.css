@@ -41,6 +41,18 @@
 /* Tabela de vendas filtradas, total e exportação */
 .tabela-dados {
   min-width: 1050px;
+  table-layout: auto;
+}
+
+.tabela-dados .coluna-id {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.tabela-dados td.coluna-id {
+  padding: 0 12px;
+  font: 40px/1.1 Georgia, serif;
+  text-align: center;
 }
 
 .valor-total {

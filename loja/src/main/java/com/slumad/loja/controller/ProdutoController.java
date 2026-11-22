@@ -4,6 +4,7 @@ package com.slumad.loja.controller;
 import com.slumad.loja.model.Produto;
 import com.slumad.loja.repository.ProdutoRepository;
 import com.slumad.loja.repository.VendaRepository;
+import com.slumad.loja.service.ProdutoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
@@ -15,13 +16,16 @@ public class ProdutoController {
 
     private final ProdutoRepository repository;
     private final VendaRepository vendaRepository;
+    private final ProdutoService produtoService;
 
     public ProdutoController(
             ProdutoRepository repository,
-            VendaRepository vendaRepository) {
+            VendaRepository vendaRepository,
+            ProdutoService produtoService) {
 
         this.repository = repository;
         this.vendaRepository = vendaRepository;
+        this.produtoService = produtoService;
     }
 
     // Lista todos os produtos do banco
@@ -35,9 +39,7 @@ public class ProdutoController {
     public ResponseEntity<Produto> salvarProduto(
             @RequestBody Produto produto) {
 
-        produto.setIdProduto(null);
-
-        Produto salvo = repository.save(produto);
+        Produto salvo = produtoService.registrarProduto(produto);
 
         return ResponseEntity.ok(salvo);
     }

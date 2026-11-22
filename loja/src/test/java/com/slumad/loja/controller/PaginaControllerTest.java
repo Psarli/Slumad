@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 
 import com.slumad.loja.repository.ProdutoRepository;
 import com.slumad.loja.repository.VendaRepository;
+import com.slumad.loja.service.ProdutoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap;
 
@@ -16,8 +17,9 @@ class PaginaControllerTest {
 
     private final ProdutoRepository produtoRepository = mock(ProdutoRepository.class);
     private final VendaRepository vendaRepository = mock(VendaRepository.class);
+    private final ProdutoService produtoService = mock(ProdutoService.class);
     private final PaginaController controller =
-            new PaginaController(produtoRepository, vendaRepository);
+            new PaginaController(produtoRepository, vendaRepository, produtoService);
 
     @Test
     void ignoresProductThatWasAlreadyDeleted() {
