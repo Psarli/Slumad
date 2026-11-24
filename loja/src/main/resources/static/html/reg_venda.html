@@ -49,14 +49,12 @@
 
     <section class="area-vendas" aria-label="Registro de venda">
 
-      <!-- Formulário de venda -->
       <form class="formulario-venda"
             th:action="@{/vendas/registrar}"
             method="post">
 
         <label class="apenas-leitor-tela" for="produto">Produto</label>
 
-        <!-- Produtos cadastrados no MySQL -->
         <select class="seletor-produto"
                 id="produto"
                 name="idProduto"
@@ -73,7 +71,6 @@
 
         </select>
 
-        <!-- Caixa principal de venda -->
         <div class="cartao-venda">
 
           <h1>Informe produto a vender</h1>
@@ -101,12 +98,10 @@
                    readonly>
           </div>
 
-          <!-- Registra a venda -->
           <button class="botao-vender" type="submit">
             Vender
           </button>
 
-          <!-- Mensagens retornadas pelo Java -->
           <p th:if="${sucesso != null}" th:text="${sucesso}"></p>
 
           <p th:if="${erro != null}" th:text="${erro}"></p>

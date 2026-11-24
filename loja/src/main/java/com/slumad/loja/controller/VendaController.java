@@ -26,7 +26,6 @@ public class VendaController {
         this.vendaService = vendaService;
     }
 
-    // Abre a página e carrega os produtos do MySQL
     @GetMapping({"/vendas", "/html/reg_venda.html"})
     public String abrirVendas(
             @RequestParam(required = false) Integer idProduto,
@@ -37,7 +36,6 @@ public class VendaController {
             produtoRepository.findAll()
         );
 
-        // Busca o produto selecionado para mostrar o preço
         if (idProduto != null) {
 
             Produto produto = produtoRepository
@@ -52,7 +50,6 @@ public class VendaController {
         return "reg_venda";
     }
 
-    // Registra a venda no banco de dados
     @PostMapping("/vendas/registrar")
     public String registrarVenda(
             @RequestParam Integer idProduto,
