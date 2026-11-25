@@ -1,0 +1,66 @@
+CREATE DATABASE IF NOT EXISTS slumad_acai;
+
+USE slumad_acai;
+
+CREATE TABLE IF NOT EXISTS produto (
+    id_produto INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    quantidade INT NOT NULL DEFAULT 0,
+    preco_atual DECIMAL(10,2) NOT NULL,
+    estoque DECIMAL(10,2) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS venda (
+    id_venda INT AUTO_INCREMENT PRIMARY KEY,
+    id_produto INT NOT NULL,
+    data_venda DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    quantidade INT NOT NULL,
+    valor_unitario DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_produto)
+        REFERENCES produto(id_produto)
+);
+
+CREATE TABLE IF NOT EXISTS caixa (
+    id_caixa INT PRIMARY KEY,
+    saldo DECIMAL(12,2) NOT NULL DEFAULT 0
+);
+
+INSERT INTO caixa (id_caixa, saldo)
+VALUES (1, 0.00)
+ON DUPLICATE KEY UPDATE id_caixa = id_caixa;
+
+
+-- Seleciona o banco de dados
+USE slumad_acai;
+
+-- Verifica as tabelas existentes
+SHOW TABLES;
+
+-- Consulta os produtos cadastrados
+SELECT * FROM produto;
+
+-- Consulta todas as vendas realizadas
+SELECT
+    v.id_venda,
+    p.nome AS produto,
+    v.data_venda,
+    v.quantidade,
+    v.valor_unitario,
+    v.quantidade * v.valor_unitario AS total
+FROM venda v
+JOIN produto p
+    ON v.id_produto = p.id_produto
+ORDER BY v.data_venda DESC;
+
+-- Calcula o faturamento registrado
+SELECT
+    COALESCE(
+        SUM(quantidade * valor_unitario),
+        0
+    ) AS total_vendido
+FROM venda;
+
+-- Consulta o saldo armazenado no caixa
+SELECT * FROM caixa;
+
+

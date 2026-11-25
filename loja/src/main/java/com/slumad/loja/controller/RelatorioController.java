@@ -34,8 +34,10 @@ public class RelatorioController {
             @RequestParam(required = false) LocalDate dataFinal,
             Model model) {
 
+        // Busca as vendas registradas no MySQL
         List<Venda> vendas = vendaRepository.findAll();
 
+        // Filtra por produto e período
         List<Venda> vendasFiltradas = vendas.stream()
                 .filter(venda
                         -> idProduto == null
@@ -53,6 +55,7 @@ public class RelatorioController {
                 )
                 .toList();
 
+        // Calcula o valor total das vendas encontradas
         BigDecimal total = vendasFiltradas.stream()
                 .map(venda
                         -> venda.getValorUnitario().multiply(
@@ -65,6 +68,7 @@ public class RelatorioController {
         model.addAttribute("vendas", vendasFiltradas);
         model.addAttribute("total", total);
 
+        // Mantém os filtros preenchidos
         model.addAttribute("idProduto", idProduto);
         model.addAttribute("dataInicio", dataInicio);
         model.addAttribute("dataFinal", dataFinal);
@@ -72,6 +76,7 @@ public class RelatorioController {
         return "relatorio";
     }
 
+    // Limpa os filtros e deixa o relatório sem resultados
     @GetMapping("/relatorios/limpar")
     public String limparFiltros(Model model) {
         model.addAttribute("produtos", produtoRepository.findAll());

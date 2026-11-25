@@ -28,11 +28,13 @@ public class ProdutoController {
         this.produtoService = produtoService;
     }
 
+    // Lista todos os produtos do banco
     @GetMapping
     public List<Produto> listarProdutos() {
         return repository.findAll();
     }
 
+    // Cadastra um novo produto no banco
     @PostMapping
     public ResponseEntity<Produto> salvarProduto(
             @RequestBody Produto produto) {
@@ -42,6 +44,7 @@ public class ProdutoController {
         return ResponseEntity.ok(salvo);
     }
 
+    // Atualiza um produto existente
     @PutMapping("/{id}")
     public ResponseEntity<Produto> atualizarProduto(
             @PathVariable Integer id,
@@ -58,6 +61,7 @@ public class ProdutoController {
         return ResponseEntity.ok(atualizado);
     }
 
+    // Exclui um produto pelo ID
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluirProduto(
             @PathVariable Integer id) {

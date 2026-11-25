@@ -46,6 +46,7 @@
 
     <section class="area-conteudo" aria-label="Cadastro de produtos">
 
+      <!-- Formulário principal -->
       <form id="form-produto"
             class="formulario-produto"
             th:action="@{/cadastro/salvar}"
@@ -121,6 +122,7 @@
 
       </form>
 
+      <!-- Tabela de produtos -->
       <div class="coluna-tabela">
 
         <p class="mensagem-erro" role="alert"
@@ -176,6 +178,7 @@
           </tbody>
         </table>
 
+        <!-- Botões de atualização e exclusão -->
         <div class="acoes-tabela">
 
           <button class="botao-secundario"
@@ -195,6 +198,7 @@
 
         </div>
 
+        <!-- Formulário de exclusão -->
         <form id="form-excluir"
               th:action="@{/cadastro/excluir}"
               method="post">

@@ -34,6 +34,7 @@ public class PaginaController {
         return "redirect:/html/landing.html";
     }
 
+    // Abre o cadastro e lista os produtos
     @GetMapping({"/cadastro", "/html/cad_prod.html"})
     public String abrirCadastro(
             @RequestParam(required = false) Integer id,
@@ -51,6 +52,7 @@ public class PaginaController {
         return "cad_prod";
     }
 
+    // Cadastra um novo produto
     @PostMapping("/cadastro/salvar")
     public String salvarProduto(@ModelAttribute Produto produto) {
 
@@ -59,6 +61,7 @@ public class PaginaController {
         return "redirect:/cadastro";
     }
 
+    // Atualiza um produto existente
     @PostMapping("/cadastro/atualizar")
     public String atualizarProduto(
             @ModelAttribute Produto produto) {
@@ -74,6 +77,7 @@ public class PaginaController {
         return "redirect:/cadastro";
     }
 
+    // Exclui o produto selecionado
     @PostMapping("/cadastro/excluir")
     public String excluirProduto(
             @RequestParam(required = false) Integer idProduto,
