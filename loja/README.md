@@ -1,3 +1,10 @@
+# Criando Banco de dados no SQL Workbench
+Em `loja\banco_de_dados` copie o script "banco.txt" e cole no MySQL Workbench;
+Não existe senha, caso peça senha, coloque "Admin@123";
+A port é 3306;
+Em caso de dúvida, ver "print mysql.png" para mais configurações;
+
+
 # Slumad — Sistema de Gerenciamento de Açaí
 
 O Slumad é uma aplicação web para o gerenciamento de uma loja de açaí. O sistema permite cadastrar produtos, acompanhar quantidades disponíveis, registrar vendas e consultar o faturamento por produto e período.
